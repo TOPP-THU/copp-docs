@@ -10,6 +10,7 @@ hooks:
   - tools/mkdocs_quiet_i18n_instant_warning.py
   - tools/mkdocs_untranslated_pages.py
   - tools/mkdocs_page_language.py
+  - tools/mkdocs_asset_versions.py
 
 theme:
   name: material
