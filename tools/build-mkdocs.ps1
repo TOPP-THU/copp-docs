@@ -146,30 +146,36 @@ try {
         return
     }
 
-    foreach ($file in @("index.html", "index-zh.html", "404.html", "sitemap.xml", "sitemap.xml.gz", ".nojekyll")) {
-        $src = Join-Path $SiteDir $file
-        if (Test-Path -LiteralPath $src) {
-            Copy-Item -LiteralPath $src -Destination (Join-Path $RepoRoot $file) -Force
-        }
-    }
-
     foreach ($dir in @("index-zh-rust", "index-zh")) {
         Remove-GeneratedPath -Path (Join-Path $RepoRoot $dir)
     }
 
-    foreach ($dir in @("zh", "javascripts", "stylesheets", "search", "pagefind", "pagefind-zh")) {
-        $src = Join-Path $SiteDir $dir
-        $dst = Join-Path $RepoRoot $dir
-        if (-not (Test-Path -LiteralPath $src)) {
+    # Publish everything in site/ to the repository root. Files are
+    # overwritten and each generated folder replaces its copy in the root;
+    # assets/ is merged instead. The API reference folders were copied from
+    # the root into site/ above, so they are not copied back.
+    $apiDirs = @("c", "cpp", "python", "matlab")
+    $sourceDirs = @("docs", "overrides", "tools", "site", ".git", ".venv")
+
+    foreach ($item in Get-ChildItem -LiteralPath $SiteDir -Force) {
+        $dst = Join-Path $RepoRoot $item.Name
+        if (-not $item.PSIsContainer) {
+            Copy-Item -LiteralPath $item.FullName -Destination $dst -Force
+        }
+        elseif ($apiDirs -contains $item.Name) {
             continue
         }
-        Remove-GeneratedPath -Path $dst
-        Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force
+        elseif ($sourceDirs -contains $item.Name) {
+            throw "Refusing to publish site/$($item.Name) over the source folder of the same name"
+        }
+        elseif ($item.Name -eq "assets") {
+            Copy-DirectoryContents -Source $item.FullName -Destination $dst
+        }
+        else {
+            Remove-GeneratedPath -Path $dst
+            Copy-Item -LiteralPath $item.FullName -Destination $dst -Recurse -Force
+        }
     }
-
-    Copy-DirectoryContents `
-        -Source (Join-Path $SiteDir "assets") `
-        -Destination (Join-Path $RepoRoot "assets")
 }
 finally {
     Remove-GeneratedPath -Path $PagefindSiteDir
