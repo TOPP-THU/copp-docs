@@ -101,6 +101,47 @@ class PreparePagefindSiteTests(unittest.TestCase):
             self.assertFalse((chinese_output / "index.html").exists())
             self.assertEqual(2, chinese_statistics["paths_filtered"])
 
+    def test_directory_filters_select_whole_language_trees(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            site = root / "site"
+            pages = (
+                "index.html",
+                "index-zh.html",
+                "zhx.html",
+                "zh/index.html",
+                "zh/guide/page.html",
+                "c/zh/page.html",
+            )
+            for name in pages:
+                path = site / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(f"<html><body>{name}</body></html>", encoding="utf-8")
+
+            def staged(output: Path) -> set[str]:
+                return {
+                    path.relative_to(output).as_posix()
+                    for path in output.rglob("*.html")
+                }
+
+            english_output = root / "english"
+            english_statistics = prepare_site(
+                site, english_output, exclude_paths={"zh/", "index-zh.html"}
+            )
+            self.assertEqual(
+                {"index.html", "zhx.html", "c/zh/page.html"}, staged(english_output)
+            )
+            self.assertEqual(3, english_statistics["paths_filtered"])
+
+            chinese_output = root / "chinese"
+            chinese_statistics = prepare_site(
+                site, chinese_output, include_paths={"ZH/"}
+            )
+            self.assertEqual(
+                {"zh/index.html", "zh/guide/page.html"}, staged(chinese_output)
+            )
+            self.assertEqual(4, chinese_statistics["paths_filtered"])
+
     def test_rejects_output_inside_source_site(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             site = Path(temporary_directory) / "site"

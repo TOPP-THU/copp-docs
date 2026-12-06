@@ -329,3 +329,161 @@
 .md-typeset .tabbed-set > .tabbed-labels > label.is-active:hover {
     color: #fff !important;
 }
+
+/* With navigation tabs (Chinese site), Material's lifted sidebar hides every
+   top-level item except the active section. Keep the page TOC that
+   toc-cleanup.js moves into the sidebar visible. */
+.md-sidebar--primary .md-nav--lifted > .md-nav__list > .copp-sidebar-toc {
+    display: block;
+}
+
+/* Text in tables, admonitions, collapsible blocks and footnotes is set at the
+   body size: Material shrinks it to 0.64rem, which is too small next to
+   Chinese body text. Navigation (sidebars, table of contents, navigation and
+   content tabs) keeps its smaller size. */
+.md-typeset table:not([class]),
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset .footnote {
+    font-size: inherit;
+}
+
+/* Navigation tabs: overrides/partials/tabs-item.html gives the
+   tab of each section the list of the section's pages, which drops down while
+   the pointer rests on the tab or the tab has keyboard focus. */
+.copp-tabs-menu {
+    display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+    /* Material clips the tab bar (overflow: auto, contain: content), which
+       would cut the list off. At this width the tabs fit on one line. */
+    .md-tabs,
+    .md-tabs__list {
+        contain: none;
+        overflow: visible;
+    }
+
+    .md-tabs__item {
+        position: relative;
+    }
+
+    .md-tabs__item:hover > .copp-tabs-menu,
+    .md-tabs__item:focus-within > .copp-tabs-menu {
+        display: block;
+    }
+
+    /* The tabs hide while the page scrolls down; hide the list with them. */
+    .md-tabs[hidden] .copp-tabs-menu {
+        display: none;
+    }
+
+    /* Below the sticky header (z-index 4), above the sidebars and content. */
+    .copp-tabs-menu {
+        background-color: var(--md-default-bg-color);
+        border-radius: 0.1rem;
+        box-shadow: var(--md-shadow-z2);
+        left: 0;
+        list-style: none;
+        margin: 0;
+        min-width: 100%;
+        padding: 0.4rem 0;
+        position: absolute;
+        top: 100%;
+        z-index: 3;
+    }
+
+    .copp-tabs-menu__link {
+        color: var(--md-default-fg-color);
+        display: block;
+        font-size: 0.7rem;
+        line-height: 1.4;
+        padding: 0.35rem 0.6rem;
+        white-space: nowrap;
+    }
+
+    .copp-tabs-menu__link:focus,
+    .copp-tabs-menu__link:hover {
+        background-color: var(--md-default-fg-color--lightest);
+        color: var(--md-accent-fg-color);
+    }
+
+    .copp-tabs-menu__item--active > .copp-tabs-menu__link {
+        color: var(--md-typeset-a-color);
+        font-weight: 700;
+    }
+
+    .copp-tabs-menu__section {
+        color: var(--md-default-fg-color--light);
+        font-size: 0.6rem;
+        font-weight: 700;
+        padding: 0.5rem 0.6rem 0.2rem;
+    }
+}
+
+/* Header links: overrides/partials/source.html puts an icon link to the COPP
+   website before the repository link, in the header and at the top of the
+   mobile drawer. The repository link keeps Material's width. */
+.md-header__source,
+.md-nav__source {
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.md-header__source > .md-source,
+.md-nav__source > .md-source {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.copp-site-link {
+    color: inherit;
+    display: inline-flex;
+    flex: none;
+    outline-color: var(--md-accent-fg-color);
+    padding: 0.2rem;
+    transition: opacity 0.25s;
+}
+
+.copp-site-link:hover,
+.copp-site-link:focus {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.copp-site-link svg {
+    display: block;
+    height: 1.2rem;
+    width: 1.2rem;
+}
+
+.md-nav__source > .copp-site-link {
+    margin-left: 0.4rem;
+}
+
+@media screen and (min-width: 60em) {
+    .md-header__source {
+        display: flex;
+        max-width: none;
+        width: auto;
+    }
+
+    .md-header__source > .md-source {
+        width: 11.7rem;
+    }
+}
+
+@media screen and (max-width: 59.984375em) {
+    .md-nav__source {
+        display: flex;
+    }
+}
+
+/* English pages: a link to a page that exists only in Chinese so far
+   (tools/mkdocs_untranslated_pages.py). */
+.md-typeset a.copp-zh-link::after {
+    color: var(--md-default-fg-color--light);
+    content: "\00a0(Chinese)";
+    font-size: 0.85em;
+    font-weight: normal;
+}

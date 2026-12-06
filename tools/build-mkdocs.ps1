@@ -1,5 +1,7 @@
 param(
-    [switch]$Strict
+    [switch]$Strict,
+    # Build into site/ only and leave the repository root untouched (local preview).
+    [switch]$NoPublish
 )
 
 $ErrorActionPreference = "Stop"
@@ -58,7 +60,7 @@ try {
         throw "Building the MkDocs site failed with exit code $LASTEXITCODE"
     }
 
-    foreach ($name in @("rust", "c", "cpp", "python", "matlab")) {
+    foreach ($name in @("c", "cpp", "python", "matlab")) {
         $src = Join-Path $RepoRoot $name
         $dst = Join-Path $SiteDir $name
         if (-not (Test-Path -LiteralPath $src)) {
@@ -78,11 +80,24 @@ try {
     $nojekyll = Join-Path $SiteDir ".nojekyll"
     New-Item -ItemType File -Path $nojekyll -Force | Out-Null
 
+    # The Chinese single page was split into the pages under zh/. This stub
+    # sends old index-zh.html links, anchors included, to the page that now
+    # covers each section.
+    Copy-Item `
+        -LiteralPath (Join-Path $PSScriptRoot "static\index-zh.html") `
+        -Destination (Join-Path $SiteDir "index-zh.html") `
+        -Force
+
+    # Site search is off for now (see the note under plugins in mkdocs.yml).
+    # To turn it back on, delete the two block-comment markers around the
+    # steps below, which build the Pagefind indexes and search_index.js.
+    <#
     Remove-GeneratedPath -Path $PagefindSiteDir
     & python (Join-Path $PSScriptRoot "prepare_pagefind_site.py") `
         --site $SiteDir `
         --output $PagefindSiteDir `
-        --exclude-path index-zh.html
+        --exclude-path index-zh.html `
+        --exclude-path zh/
     if ($LASTEXITCODE -ne 0) {
         throw "Preparing the Pagefind staging site failed with exit code $LASTEXITCODE"
     }
@@ -102,7 +117,7 @@ try {
     & python (Join-Path $PSScriptRoot "prepare_pagefind_site.py") `
         --site $SiteDir `
         --output $PagefindZhSiteDir `
-        --include-path index-zh.html
+        --include-path zh/
     if ($LASTEXITCODE -ne 0) {
         throw "Preparing the Chinese Pagefind staging site failed with exit code $LASTEXITCODE"
     }
@@ -124,6 +139,12 @@ try {
         $searchIndex = Get-Content -Raw -Encoding UTF8 $searchIndexJson
         Set-Content -LiteralPath $searchIndexJs -Encoding UTF8 -Value "var __index = $searchIndex;"
     }
+    #>
+
+    if ($NoPublish) {
+        Write-Host "Built the site in $SiteDir; the repository root was not changed."
+        return
+    }
 
     foreach ($file in @("index.html", "index-zh.html", "404.html", "sitemap.xml", "sitemap.xml.gz", ".nojekyll")) {
         $src = Join-Path $SiteDir $file
@@ -136,7 +157,7 @@ try {
         Remove-GeneratedPath -Path (Join-Path $RepoRoot $dir)
     }
 
-    foreach ($dir in @("javascripts", "stylesheets", "search", "pagefind", "pagefind-zh")) {
+    foreach ($dir in @("zh", "javascripts", "stylesheets", "search", "pagefind", "pagefind-zh")) {
         $src = Join-Path $SiteDir $dir
         $dst = Join-Path $RepoRoot $dir
         if (-not (Test-Path -LiteralPath $src)) {

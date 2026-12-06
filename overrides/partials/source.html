@@ -1,0 +1,34 @@
+{#-
+  Material for MkDocs 9.7.6 partials/source.html, extended for this site: an
+  icon link to the COPP product website (https://copp.pro/, or its Chinese
+  pages on the Chinese site) comes before the repository link. Material
+  includes this partial in the header and at the top of the mobile drawer;
+  "Header links" in stylesheets/extra.css lays the two links out side by side.
+  Re-check this file against Material's copy when upgrading Material.
+-#}
+{% if config.theme.language == "zh" %}
+  {% set copp_site_url = "https://copp.pro/zh/" %}
+  {% set copp_site_title = "COPP 官网" %}
+{% else %}
+  {% set copp_site_url = "https://copp.pro/" %}
+  {% set copp_site_title = "COPP website" %}
+{% endif %}
+<a href="{{ copp_site_url }}" title="{{ copp_site_title }}" aria-label="{{ copp_site_title }}" class="copp-site-link">
+  {#- The copp.pro mark, drawn in the header's text colour. -#}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+  </div>
+</a>

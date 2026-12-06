@@ -4,6 +4,10 @@ The published site is deliberately left untouched.  Doxygen pages need an
 explicit Pagefind title because their visible title is a ``div`` rather than an
 ``h1``.  Rustdoc redirect stubs and the site's 404 page are omitted so they do
 not become search results.
+
+Path filters select which pages are staged, so that each language can get its
+own index.  A filter names one site-relative HTML file, or, when it ends with a
+slash, every HTML file under that directory (for example ``zh/``).
 """
 
 from __future__ import annotations
@@ -172,6 +176,21 @@ def _inject_pagefind_title(source: str, title: str) -> str:
     return source[: match.start()] + metadata + source[match.start() :]
 
 
+def _normalize_filter(path: str) -> str:
+    """Normalize a path filter, keeping the trailing slash of a directory."""
+    normalized = Path(path).as_posix().casefold()
+    if path.endswith("/"):
+        normalized = normalized.rstrip("/") + "/"
+    return normalized
+
+
+def _matches_filter(normalized_path: str, filters: set[str]) -> bool:
+    return any(
+        normalized_path.startswith(item) if item.endswith("/") else normalized_path == item
+        for item in filters
+    )
+
+
 def prepare_site(
     site: Path,
     output: Path,
@@ -188,12 +207,8 @@ def prepare_site(
     if output.exists() and any(output.iterdir()):
         raise ValueError(f"output directory is not empty: {output}")
 
-    normalized_includes = {
-        Path(path).as_posix().casefold() for path in (include_paths or set())
-    }
-    normalized_excludes = {
-        Path(path).as_posix().casefold() for path in (exclude_paths or set())
-    }
+    normalized_includes = {_normalize_filter(path) for path in (include_paths or set())}
+    normalized_excludes = {_normalize_filter(path) for path in (exclude_paths or set())}
 
     statistics = {
         "html_seen": 0,
@@ -209,9 +224,9 @@ def prepare_site(
         relative_path = source_path.relative_to(site)
         normalized_path = relative_path.as_posix().casefold()
         if (
-            (normalized_includes and normalized_path not in normalized_includes)
-            or normalized_path in normalized_excludes
-        ):
+            normalized_includes
+            and not _matches_filter(normalized_path, normalized_includes)
+        ) or _matches_filter(normalized_path, normalized_excludes):
             statistics["paths_filtered"] += 1
             continue
         relative_parts = relative_path.parts
@@ -254,13 +269,19 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         "--include-path",
         action="append",
         default=[],
-        help="Stage only this exact site-relative HTML path (repeatable)",
+        help=(
+            "Stage only this site-relative HTML path; a trailing slash selects "
+            "every page under that directory (repeatable)"
+        ),
     )
     parser.add_argument(
         "--exclude-path",
         action="append",
         default=[],
-        help="Do not stage this exact site-relative HTML path (repeatable)",
+        help=(
+            "Do not stage this site-relative HTML path; a trailing slash selects "
+            "every page under that directory (repeatable)"
+        ),
     )
     return parser.parse_args(argv)
 

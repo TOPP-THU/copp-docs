@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>COPP 文档</title>
+<link rel="canonical" href="https://docs.copp.pro/zh/index.html">
+<script>
+// The Chinese single-page document was split into the pages under zh/. Each
+// section anchor of the old page leads to the page that now covers it; any
+// other link opens the Chinese home page.
+(function () {
+    "use strict";
+
+    var quickstart = "zh/get-started/quickstart.html";
+    var pages = {
+        "core-problem": "zh/formulation/problem.html",
+        "path-parameterization": "zh/formulation/problem.html#path-parameterization",
+        "optimal-path-parameterization": "zh/formulation/problem.html#optimal-path-parameterization",
+        "installation": "zh/get-started/install.html",
+        "algorithm-selection": "zh/reference/oss-vs-pro.html#algorithm-selection",
+        "step-by-step-workflow": quickstart,
+        "step-1-construct-the-geometric-path": quickstart + "#topp2-step-1",
+        "option-a-analytic-expression-with-automatic-differentiation": "zh/guide/path.html",
+        "option-b-build-a-spline-from-waypoints": "zh/guide/path.html",
+        "option-c-user-provided-derivatives": "zh/guide/path.html",
+        "step-2-discretize-path-data": quickstart + "#topp2-step-2",
+        "step-3-construct-constraints": quickstart + "#topp2-step-3",
+        "step-4-call-the-solver": quickstart + "#topp2-step-4",
+        "step-5-post-process-the-second-order-trajectory-second-order-only": quickstart + "#topp2-step-5",
+        "step-6-construct-and-solve-the-third-order-problem-third-order-only": quickstart + "#third-order",
+        "step-7-post-process-the-third-order-trajectory-third-order-only": quickstart + "#topp3-step-5",
+        "resource-management": quickstart + "#full-code",
+        "step-by-step-summary": quickstart + "#full-code",
+        "benchmark": "zh/reference/oss-vs-pro.html#benchmark",
+        "time-optimal": "zh/reference/oss-vs-pro.html#time-optimal",
+        "convex-objective": "zh/reference/oss-vs-pro.html#convex-objective",
+        "docs-architecture": "zh/reference/api.html",
+        "documentation": "zh/reference/api.html#documentation",
+        "project-architecture": "zh/reference/api.html#project-architecture",
+        "citing": "zh/reference/citing.html",
+        "contact": "zh/reference/oss-vs-pro.html#contact"
+    };
+
+    var hash = window.location.hash.slice(1);
+    var anchor = hash;
+    try {
+        anchor = decodeURIComponent(hash);
+    } catch (error) {
+        // Keep the raw hash.
+    }
+
+    var target = Object.prototype.hasOwnProperty.call(pages, anchor)
+        ? pages[anchor]
+        : "zh/index.html";
+
+    var search = window.location.search;
+    if (search) {
+        var cut = target.indexOf("#");
+        target = cut < 0 ? target + search : target.slice(0, cut) + search + target.slice(cut);
+    }
+
+    window.location.replace(target);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=zh/index.html"></noscript>
+</head>
+<body>
+<p>正在跳转到 <a href="zh/index.html">COPP 中文文档</a>……</p>
+</body>
+</html>

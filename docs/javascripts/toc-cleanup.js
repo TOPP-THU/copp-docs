@@ -3,18 +3,29 @@
 
     var hasCjk = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 
-    function stripEnglishParentheses(text) {
-        if (!hasCjk.test(text)) {
-            return text;
-        }
-        return text.replace(/\s*\((?=[^)]*[A-Za-z])[^)]*\)/g, "");
+    // TOC label: on Chinese headings drop English glosses in parentheses; inline math
+    // reaches the TOC as raw "\(a(s)\)", so show its TeX source "a(s)" untouched.
+    function tocText(text) {
+        var cjk = hasCjk.test(text);
+        return text
+            .split(/(\\\(.+?\\\))/)
+            .map(function (part, index) {
+                if (index % 2 === 1) {
+                    return part.slice(2, -2);
+                }
+                return cjk ? part.replace(/\s*\((?=[^)]*[A-Za-z])[^)]*\)/g, "") : part;
+            })
+            .join("");
     }
 
     function isChinesePage() {
         var heading = document.querySelector(".md-content h1");
+        var language = (document.documentElement.getAttribute("lang") || "").toLowerCase();
         return (
+            language.indexOf("zh") === 0 ||
             (heading && hasCjk.test(heading.textContent)) ||
-            /(?:^|\/)index-zh(?:\.html)?$/.test(window.location.pathname)
+            /(?:^|\/)index-zh(?:\.html)?$/.test(window.location.pathname) ||
+            /(?:^|\/)zh\//.test(window.location.pathname)
         );
     }
 
@@ -22,7 +33,7 @@
         (root || document).querySelectorAll("[data-md-component='toc'] .md-nav__link").forEach(function (link) {
             var original = link.getAttribute("data-copp-toc-original") || link.textContent;
             link.setAttribute("data-copp-toc-original", original);
-            link.textContent = stripEnglishParentheses(original);
+            link.textContent = tocText(original);
         });
     }
 

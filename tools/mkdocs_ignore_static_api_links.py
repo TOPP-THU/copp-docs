@@ -6,8 +6,10 @@ import logging
 import re
 
 
+# Pages below the site root (for example the Chinese pages under ``zh/``)
+# reach the API trees through ``../`` prefixes, so allow any number of them.
 STATIC_API_LINK_WARNING = re.compile(
-    r"(?:link|url|target|path to) ['\"]/?(?:cpp|c|rust|python|matlab)/",
+    r"(?:link|url|target|path to) ['\"](?:\.\./)*/?(?:cpp|c|rust|python|matlab)/",
     re.IGNORECASE,
 )
 

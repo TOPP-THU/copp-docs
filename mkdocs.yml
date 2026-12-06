@@ -7,34 +7,131 @@ site_dir: site
 use_directory_urls: false
 hooks:
   - tools/mkdocs_ignore_static_api_links.py
+  - tools/mkdocs_quiet_i18n_instant_warning.py
+  - tools/mkdocs_untranslated_pages.py
   - tools/mkdocs_page_language.py
 
 theme:
   name: material
+  # overrides/partials/tabs-item.html adds a drop-down list of each section's
+  # pages to the navigation tabs.
+  custom_dir: overrides
   language: en
   features:
     - navigation.instant
     - navigation.tracking
+    - navigation.tabs
     - navigation.sections
     - navigation.top
     - toc.follow
-    - search.highlight
-    - search.suggest
+    # Site search is off for now (see the note under plugins).
+    # - search.highlight
+    # - search.suggest
     - content.code.copy
     - content.tabs.link
+    - navigation.footer
 
+plugins:
+  # Site search is off for now. To turn it back on, uncomment the search
+  # plugin here, the two search.* features under theme.features and
+  # javascripts/pagefind-search.js under extra_javascript, and remove the
+  # block-comment markers around the search steps in tools/build-mkdocs.ps1.
+  # - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          site_name: COPP 文档
+          nav:
+            - 首页: index.md
+            - 安装与上手:
+                - 安装指南: get-started/install.md
+                - 快速上手: get-started/quickstart.md
+            # In the order of the work: path -> grid -> constraints -> solve ->
+            # check -> output.
+            - 使用指南:
+                - 构造路径: guide/path.md
+                - 离散网格: guide/grid.md
+                - 设置约束: guide/constraints.md
+                - 边界条件: guide/boundary.md
+                - 选择求解器: guide/choose-solver.md
+                - 一般凸目标: guide/convex-objective.md
+                - 三阶工作流: guide/third-order.md
+                - 输出到控制周期: guide/output-sampling.md
+                - 结果核验: guide/verify.md
+                - 诊断与日志: guide/diagnostics.md
+            - 案例:
+                - 平面轮廓：进给速度与限速区: examples/planar-contour.md
+                - 六轴关节路径: examples/six-axis.md
+                - 二阶与三阶对比: examples/second-vs-third.md
+                - 力矩约束与热能目标: examples/torque-thermal.md
+                - 密集折线容差拟合: examples/polyline-fitting.md
+            - 数学定义:
+                - 符号与约定: formulation/notation.md
+                - 路径参数化问题: formulation/problem.md
+                - 约束: formulation/constraints.md
+                - 目标函数: formulation/objectives.md
+                - 离散化: formulation/discretization.md
+                - 求解器的问题形式与保证: formulation/solver-guarantees.md
+                - 输出与时间重建: formulation/time-reconstruction.md
+            - API 参考:
+                - 各语言 API 文档: reference/api.md
+                - 开源版与 PRO: reference/oss-vs-pro.md
+                - 引用: reference/citing.md
+            - 调优与排障: troubleshooting/index.md
+
+# English navigation: the same sections and pages, in the same order, as the
+# Chinese navigation (the i18n plugin's zh nav above). A page not translated
+# yet is a placeholder holding only its title and `translation: pending`;
+# tools/mkdocs_untranslated_pages.py adds a note leading to the Chinese page,
+# and links to it from other English pages open the Chinese page.
 nav:
-  - English: index.md
-  - 中文: index-zh.md
+  - Home: index.md
+  - Get Started:
+      - Installation: get-started/install.md
+      - Quickstart: get-started/quickstart.md
+  - User Guide:
+      - Build a Path: guide/path.md
+      - Discrete Grid: guide/grid.md
+      - Set Constraints: guide/constraints.md
+      - Boundary Conditions: guide/boundary.md
+      - Choose a Solver: guide/choose-solver.md
+      - General Convex Objectives: guide/convex-objective.md
+      - Third-Order Workflow: guide/third-order.md
+      - Output at the Control Period: guide/output-sampling.md
+      - Verify Results: guide/verify.md
+      - Diagnostics and Logging: guide/diagnostics.md
+  - Examples:
+      - "Planar Contour: Feedrate and Speed-Limit Zones": examples/planar-contour.md
+      - Six-Axis Joint Path: examples/six-axis.md
+      - Second Order vs. Third Order: examples/second-vs-third.md
+      - Torque Constraints and the Thermal Objective: examples/torque-thermal.md
+      - Tolerance Fitting of a Dense Polyline: examples/polyline-fitting.md
+  - Mathematical Formulation:
+      - Notation and Conventions: formulation/notation.md
+      - Path Parameterization Problem: formulation/problem.md
+      - Constraints: formulation/constraints.md
+      - Objectives: formulation/objectives.md
+      - Discretization: formulation/discretization.md
+      - Solver Formulations and Guarantees: formulation/solver-guarantees.md
+      - Output and Time Reconstruction: formulation/time-reconstruction.md
+  - API Reference:
+      - API Documentation: reference/api.md
+      - Open Source vs. PRO: reference/oss-vs-pro.md
+      - Citing: reference/citing.md
+  - Troubleshooting: troubleshooting/index.md
 
 extra:
-  alternate:
-    - name: English
-      link: index.html
-      lang: en
-    - name: 简体中文
-      link: index-zh.html
-      lang: zh
+  scope: /
 
 markdown_extensions:
   - meta
@@ -62,7 +159,8 @@ extra_javascript:
   - javascripts/copp-tabs.js
   - javascripts/code-copy.js
   - javascripts/toc-cleanup.js
-  - javascripts/pagefind-search.js
+  # Site search is off for now (see the note under plugins).
+  # - javascripts/pagefind-search.js
 
 extra_css:
   - stylesheets/extra.css
