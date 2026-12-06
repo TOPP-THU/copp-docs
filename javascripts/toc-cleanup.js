@@ -3,6 +3,11 @@
 
     var hasCjk = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 
+    // Material's breakpoint for the fixed left sidebar. Below it the sidebar is
+    // the slide-in drawer, where nested lists are full-size panels: a TOC copied
+    // into it would cover the whole page list, so Material's own TOC is kept.
+    var wideScreen = window.matchMedia("(min-width: 76.25em)");
+
     // TOC label: on Chinese headings drop English glosses in parentheses; inline math
     // reaches the TOC as raw "\(a(s)\)", so show its TeX source "a(s)" untouched.
     function tocText(text) {
@@ -53,6 +58,9 @@
         scroller.addEventListener(
             "wheel",
             function (event) {
+                if (!wideScreen.matches) {
+                    return;
+                }
                 var maxScroll = scroller.scrollHeight - scroller.clientHeight;
                 if (maxScroll <= 0 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
                     return;
@@ -86,7 +94,7 @@
             secondarySidebar.setAttribute("aria-hidden", "true");
         }
 
-        if (!primaryList || !tocList) {
+        if (!wideScreen.matches || !primaryList || !tocList) {
             cleanupToc();
             installSidebarWheelScroll();
             return;
@@ -114,6 +122,13 @@
 
     if (typeof window.document$ !== "undefined" && window.document$.subscribe) {
         window.document$.subscribe(moveTocToPrimarySidebar);
+    }
+
+    // Rotating a tablet or resizing a window can cross the breakpoint.
+    if (wideScreen.addEventListener) {
+        wideScreen.addEventListener("change", moveTocToPrimarySidebar);
+    } else if (wideScreen.addListener) {
+        wideScreen.addListener(moveTocToPrimarySidebar);
     }
 
     if (document.readyState === "loading") {

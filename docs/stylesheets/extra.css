@@ -74,28 +74,34 @@
     width: 0 !important;
 }
 
-.md-sidebar--primary .md-sidebar__scrollwrap {
-    height: calc(100vh - var(--md-header-height, 2.4rem)) !important;
-    max-height: calc(100vh - var(--md-header-height, 2.4rem));
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-}
+/* Wide screens only: the left sidebar is a fixed column there, and
+   toc-cleanup.js moves the page TOC into it. Below 76.25em the sidebar is
+   Material's slide-in drawer, whose nested lists are absolutely positioned
+   panels; there Material's own drawer and its built-in page TOC are kept. */
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary .md-sidebar__scrollwrap {
+        height: calc(100vh - var(--md-header-height, 2.4rem)) !important;
+        max-height: calc(100vh - var(--md-header-height, 2.4rem));
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+    }
 
-.md-sidebar--primary .md-sidebar__inner {
-    padding-bottom: 2rem;
-}
+    .md-sidebar--primary .md-sidebar__inner {
+        padding-bottom: 2rem;
+    }
 
-.md-sidebar--primary .md-nav__item--active > .md-nav--secondary:not(.copp-sidebar-toc__nav) {
-    display: none !important;
-}
+    .md-sidebar--primary .md-nav__item--active > .md-nav--secondary:not(.copp-sidebar-toc__nav) {
+        display: none !important;
+    }
 
-.md-sidebar--primary .md-nav__item--active > label[for="__toc"] {
-    display: none !important;
-}
+    .md-sidebar--primary .md-nav__item--active > label[for="__toc"] {
+        display: none !important;
+    }
 
-.md-sidebar--primary .md-nav__item--active > a.md-nav__link {
-    display: flex !important;
+    .md-sidebar--primary .md-nav__item--active > a.md-nav__link {
+        display: flex !important;
+    }
 }
 
 .copp-sidebar-toc {
