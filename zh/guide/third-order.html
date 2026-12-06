@@ -1,0 +1,2445 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.copp.pro/zh/guide/third-order.html">
+      
+      
+        <link rel="prev" href="convex-objective.html">
+      
+      
+        <link rel="next" href="output-sampling.html">
+      
+      
+        
+          <link rel="alternate" href="../../guide/third-order.html" hreflang="en">
+        
+          <link rel="alternate" href="third-order.html" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>三阶工作流 - COPP 文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../index.html" title="COPP 文档" class="md-header__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            COPP 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              三阶工作流
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../guide/third-order.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="third-order.html" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+    
+      <div class="md-header__source">
+        
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../get-started/install.html" class="md-tabs__link">
+          
+  
+  
+  安装与上手
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/install.html" class="copp-tabs-menu__link">
+          安装指南
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/quickstart.html" class="copp-tabs-menu__link">
+          快速上手
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="path.html" class="md-tabs__link">
+          
+  
+  
+  使用指南
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="path.html" class="copp-tabs-menu__link">
+          构造路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="grid.html" class="copp-tabs-menu__link">
+          离散网格
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="constraints.html" class="copp-tabs-menu__link">
+          设置约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="boundary.html" class="copp-tabs-menu__link">
+          边界条件
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="choose-solver.html" class="copp-tabs-menu__link">
+          选择求解器
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="convex-objective.html" class="copp-tabs-menu__link">
+          一般凸目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+        
+      
+      <li class="copp-tabs-menu__item copp-tabs-menu__item--active">
+        <a href="third-order.html" class="copp-tabs-menu__link">
+          三阶工作流
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="output-sampling.html" class="copp-tabs-menu__link">
+          输出到控制周期
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="verify.html" class="copp-tabs-menu__link">
+          结果核验
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="diagnostics.html" class="copp-tabs-menu__link">
+          诊断与日志
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/planar-contour.html" class="md-tabs__link">
+          
+  
+  
+  案例
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/planar-contour.html" class="copp-tabs-menu__link">
+          平面轮廓：进给速度与限速区
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/six-axis.html" class="copp-tabs-menu__link">
+          六轴关节路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/second-vs-third.html" class="copp-tabs-menu__link">
+          二阶与三阶对比
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/torque-thermal.html" class="copp-tabs-menu__link">
+          力矩约束与热能目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/polyline-fitting.html" class="copp-tabs-menu__link">
+          密集折线容差拟合
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../formulation/notation.html" class="md-tabs__link">
+          
+  
+  
+  数学定义
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/notation.html" class="copp-tabs-menu__link">
+          符号与约定
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/problem.html" class="copp-tabs-menu__link">
+          路径参数化问题
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/constraints.html" class="copp-tabs-menu__link">
+          约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/objectives.html" class="copp-tabs-menu__link">
+          目标函数
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/discretization.html" class="copp-tabs-menu__link">
+          离散化
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/solver-guarantees.html" class="copp-tabs-menu__link">
+          求解器的问题形式与保证
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/time-reconstruction.html" class="copp-tabs-menu__link">
+          输出与时间重建
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/api.html" class="md-tabs__link">
+          
+  
+  
+  API 参考
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/api.html" class="copp-tabs-menu__link">
+          各语言 API 文档
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/oss-vs-pro.html" class="copp-tabs-menu__link">
+          开源版与 PRO
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/citing.html" class="copp-tabs-menu__link">
+          引用
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  调优与排障
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="COPP 文档" class="md-nav__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    COPP 文档
+  </label>
+  
+    <div class="md-nav__source">
+      
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与上手
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安装与上手
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="path.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构造路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="grid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散网格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设置约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="boundary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    边界条件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="choose-solver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选择求解器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="convex-objective.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一般凸目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三阶工作流
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="third-order.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三阶工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整流程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 次的参考曲线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amax-substitute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        替换 a 的上界
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        直接线性化与自适应线性化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iterations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        迭代次数与收敛判断
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="output-sampling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出到控制周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verify.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    结果核验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="diagnostics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    诊断与日志
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    案例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    案例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/planar-contour.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平面轮廓：进给速度与限速区
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/six-axis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    六轴关节路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/second-vs-third.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二阶与三阶对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/torque-thermal.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力矩约束与热能目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/polyline-fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    密集折线容差拟合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学定义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学定义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/notation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    符号与约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路径参数化问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/objectives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目标函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/discretization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/solver-guarantees.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    求解器的问题形式与保证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/time-reconstruction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出与时间重建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各语言 API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/oss-vs-pro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开源版与 PRO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/citing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调优与排障
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整流程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 次的参考曲线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amax-substitute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        替换 a 的上界
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        直接线性化与自适应线性化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iterations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        迭代次数与收敛判断
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">三阶工作流</h1>
+<p>三阶问题（TOPP3-SOCP、TOPP3-LP、COPP3-SOCP）的三阶约束是非凸的。求解时先在一条参考曲线附近把它线性化，解一个凸问题；再把结果作为新的参考曲线，重复几次，结果逐次改进。本页给出完整的流程，并说明第 1 次的参考曲线怎样选、<code>amax_substitute</code> 有什么作用、两种线性化方式有什么区别，以及迭代几次。线性化的原理见<a href="../formulation/solver-guarantees.html#linearization">三阶约束的线性化</a>。</p>
+<h2 id="workflow">完整流程</h2>
+<ol>
+<li><strong>二阶求解。</strong> 在同样的一阶、二阶约束和边界条件下求解 TOPP2-RA，得到 <code>a_ra</code>。</li>
+<li><strong>（可选）替换 <em>a</em> 的上界。</strong> 用 <code>a_ra</code> 替换一阶约束给出的上界，见<a href="#amax-substitute">下文</a>。</li>
+<li><strong>第 1 次线性化。</strong> 以 <code>a_ra</code> 为参考曲线，直接线性化，求解。</li>
+<li><strong>重新线性化。</strong> 以上一次结果的 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 为参考曲线，自适应线性化，再求解。</li>
+<li><strong>判断收敛。</strong> 终端时间的改进小于设定值，或者达到次数上限时停止；否则回到第 4 步。</li>
+</ol>
+<p>每一次的结果都满足全部约束，可以在任何一次停下。下面的代码按这个流程求解快速上手的三阶问题，替换快速上手三阶部分的<a href="../get-started/quickstart.html#topp3-step-3">第 3、4 步</a>：终端时间的改进小于 1% 时停止，最多线性化 5 次。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="rust" name="__tabbed_1" type="radio" /><input id="python" name="__tabbed_1" type="radio" /><input id="matlab" name="__tabbed_1" type="radio" /><input id="c" name="__tabbed_1" type="radio" /><input id="c_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="rust">Rust</label><label for="python">Python</label><label for="matlab">Matlab</label><label for="c">C++</label><label for="c_1">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>默认是直接线性化；<code>with_linearization_mode(LinearizationModeTopp3::GivenFeasibleAdaptive(&amp;b))</code> 改为自适应线性化。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClarabelOptionsBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">().</span><span class="n">allow_almost_solved</span><span class="p">(</span><span class="kc">true</span><span class="p">).</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kd">let</span><span class="w"> </span><span class="n">max_iterations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kd">let</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span><span class="p">;</span><span class="w"> </span><span class="c1">// stop when t_f improves by less than 1 %</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// 1st linearization: direct, at the TOPP2-RA result</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">problem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Topp3ProblemBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="p">.</span><span class="n">build_with_linearization</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">topp3_socp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">options</span><span class="p">)</span><span class="o">?</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">};</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s_to_t_topp3</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">as_parts</span><span class="p">(),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="fm">println!</span><span class="p">(</span><span class="s">"linearization 1: t_f = {t_prev:.4} s"</span><span class="p">);</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">2</span><span class="o">..=</span><span class="n">max_iterations</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="c1">// later ones: adaptive, at the previous result (a and b)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">problem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Topp3ProblemBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">profile</span><span class="p">.</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">            </span><span class="p">.</span><span class="n">with_linearization_mode</span><span class="p">(</span><span class="n">LinearizationModeTopp3</span><span class="p">::</span><span class="n">GivenFeasibleAdaptive</span><span class="p">(</span><span class="o">&amp;</span><span class="n">profile</span><span class="p">.</span><span class="n">b</span><span class="p">))</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">            </span><span class="p">.</span><span class="n">build_with_linearization</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="n">topp3_socp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">options</span><span class="p">)</span><span class="o">?</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s_to_t_topp3</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">as_parts</span><span class="p">(),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"linearization {k}: t_f = {t_final:.4} s"</span><span class="p">);</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="n">t_prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_final</span><span class="p">;</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>传入 <code>b_linearization</code> 时为自适应线性化，省略或取 <code>None</code> 时为直接线性化。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">options</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp3_socp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">allow_almost_solved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">max_iterations</span> <span class="o">=</span> <span class="mi">5</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">rel_tol</span> <span class="o">=</span> <span class="mf">0.01</span>               <span class="c1"># stop when t_f improves by less than 1 %</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">a_lin</span><span class="p">,</span> <span class="n">b_lin</span> <span class="o">=</span> <span class="n">a_ra</span><span class="p">,</span> <span class="kc">None</span>    <span class="c1"># 1st linearization: direct, at the TOPP2-RA result</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iterations</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">problem</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp3_socp</span><span class="o">.</span><span class="n">Problem</span><span class="p">(</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">robot</span><span class="o">.</span><span class="n">constraints</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">a_lin</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">idx_s_start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">a_boundary</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="n">b_boundary</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">b_linearization</span><span class="o">=</span><span class="n">b_lin</span><span class="p">,</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="p">)</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">profile</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp3_socp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">t_final3</span><span class="p">,</span> <span class="n">t_s3</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">interpolation</span><span class="o">.</span><span class="n">s_to_t_topp3</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"linearization </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: t_f = </span><span class="si">{</span><span class="n">t_final3</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">t_prev</span> <span class="o">-</span> <span class="n">t_final3</span> <span class="o">&lt;</span> <span class="n">rel_tol</span> <span class="o">*</span> <span class="n">t_final3</span><span class="p">:</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        <span class="k">break</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="n">a_lin</span><span class="p">,</span> <span class="n">b_lin</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="n">profile</span><span class="o">.</span><span class="n">b</span>    <span class="c1"># later ones: adaptive, at the previous result</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="n">t_prev</span> <span class="o">=</span> <span class="n">t_final3</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>传入 <code>b_linearization</code> 时为自适应线性化，省略或取 <code>[]</code> 时为直接线性化。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">options</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp3_socp</span><span class="p">.</span><span class="n">Options</span><span class="p">();</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">max_iterations</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">rel_tol</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.01</span><span class="p">;</span><span class="w">   </span><span class="c">% stop when t_f improves by less than 1 %</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">a_lin</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">a_ra</span><span class="p">;</span><span class="w">     </span><span class="c">% 1st linearization: direct, at the TOPP2-RA result</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">b_lin</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[];</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">max_iterations</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp3_socp</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="n">a_lin</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="n">idx_s_start</span><span class="p">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">a_boundary</span><span class="p">=[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">b_boundary</span><span class="p">=[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">b_linearization</span><span class="p">=</span><span class="n">b_lin</span><span class="p">);</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nb">profile</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp3_socp</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="p">[</span><span class="n">t_final3</span><span class="p">,</span><span class="w"> </span><span class="n">t_s3</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">interpolation</span><span class="p">.</span><span class="n">s_to_t_topp3</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="nb">profile</span><span class="p">);</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">"linearization %d: t_f = %.4f s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">t_final3</span><span class="p">);</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_final3</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_final3</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">        </span><span class="k">break</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="n">a_lin</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">profile</span><span class="p">.</span><span class="n">a</span><span class="p">;</span><span class="w">   </span><span class="c">% later ones: adaptive, at the previous result</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="n">b_lin</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">profile</span><span class="p">.</span><span class="n">b</span><span class="p">;</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="n">t_prev</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">t_final3</span><span class="p">;</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">end</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>构造函数的最后一个参数是 <span class="arithmatex">\(b\)</span> 参考曲线，非空时为自适应线性化，为空时为直接线性化。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">copp</span><span class="o">::</span><span class="n">clarabel</span><span class="o">::</span><span class="n">Options</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">options</span><span class="p">.</span><span class="n">allow_almost_solved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">const</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">Boundary3</span><span class="w"> </span><span class="n">boundary</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">};</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max_iterations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span><span class="p">;</span><span class="w">              </span><span class="c1">// stop when t_f improves by less than 1 %</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a_lin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="n">b_lin</span><span class="p">;</span><span class="w">  </span><span class="c1">// 1st linearization: direct, at the TOPP2-RA result</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">copp</span><span class="o">::</span><span class="n">Profile3rd</span><span class="w"> </span><span class="n">profile</span><span class="p">;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kt">double</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">max_iterations</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">{</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="n">copp</span><span class="o">::</span><span class="n">solver</span><span class="o">::</span><span class="n">topp3</span><span class="o">::</span><span class="n">Problem</span><span class="w"> </span><span class="n">problem3</span><span class="p">{</span><span class="n">robot</span><span class="p">.</span><span class="n">constraints</span><span class="p">(),</span><span class="w"> </span><span class="n">a_lin</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">boundary</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-10</span><span class="p">,</span><span class="w"> </span><span class="n">b_lin</span><span class="p">};</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">solver</span><span class="o">::</span><span class="n">topp3_socp</span><span class="o">::</span><span class="n">solve</span><span class="p">(</span><span class="n">problem3</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">interpolation</span><span class="o">::</span><span class="n">s_to_t_topp3</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">).</span><span class="n">t_final</span><span class="p">;</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"linearization %d: t_f = %.4f s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">t_final</span><span class="p">);</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_final</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="n">a_lin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">a</span><span class="p">;</span><span class="w">  </span><span class="c1">// later ones: adaptive, at the previous result</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">    </span><span class="n">b_lin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">b</span><span class="p">;</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">    </span><span class="n">t_prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_final</span><span class="p">;</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>b_linearization</code> 字段非空时为自适应线性化，为空切片时为直接线性化。<code>profile</code>、<code>next</code> 沿用快速上手中的变量。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">CoppClarabelOptions</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_clarabel_default_options</span><span class="p">(</span><span class="o">&amp;</span><span class="n">options</span><span class="p">));</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">options</span><span class="p">.</span><span class="n">allow_almost_solved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max_iterations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span><span class="p">;</span><span class="w"> </span><span class="cm">/* stop when t_f improves by less than 1 % */</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Topp3Problem</span><span class="w"> </span><span class="n">problem3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">robot</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">a_ra</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">a_ra</span><span class="p">.</span><span class="n">len</span><span class="p">},</span><span class="w"> </span><span class="cm">/* 1st linearization: direct, at the TOPP2-RA result */</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* a_start, a_final */</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* b_start, b_final */</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="cm">/* num_stationary_max_start, num_stationary_max_end */</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="mf">1e-10</span><span class="p">,</span><span class="w">    </span><span class="cm">/* a_linearization_floor */</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">};</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="kt">double</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">max_iterations</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="p">{</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">topp3_socp</span><span class="p">(</span><span class="n">problem3</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">next</span><span class="p">));</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">    </span><span class="n">copp_profile_3rd_free</span><span class="p">(</span><span class="n">profile</span><span class="p">);</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">    </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">    </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppProfile3rd</span><span class="p">){</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppVecF64</span><span class="w"> </span><span class="n">t_s_k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_s_to_t_3rd</span><span class="p">((</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">NUM_S</span><span class="p">},</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">                          </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">profile</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="n">len</span><span class="p">},</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">                          </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">profile</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">len</span><span class="p">},</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">                          </span><span class="n">profile</span><span class="p">.</span><span class="n">num_stationary_start</span><span class="p">,</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">                          </span><span class="n">profile</span><span class="p">.</span><span class="n">num_stationary_end</span><span class="p">,</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="w">                          </span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="w">                          </span><span class="o">&amp;</span><span class="n">t_final</span><span class="p">,</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">                          </span><span class="o">&amp;</span><span class="n">t_s_k</span><span class="p">));</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">    </span><span class="n">copp_vec_f64_free</span><span class="p">(</span><span class="n">t_s_k</span><span class="p">);</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"linearization %d: t_f = %.4f s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">t_final</span><span class="p">);</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_prev</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_final</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rel_tol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_final</span><span class="p">)</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="w">    </span><span class="cm">/* later ones: adaptive, at the previous result */</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="w">    </span><span class="n">problem3</span><span class="p">.</span><span class="n">a_linearization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">profile</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="n">len</span><span class="p">};</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">    </span><span class="n">problem3</span><span class="p">.</span><span class="n">b_linearization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">profile</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">len</span><span class="p">};</span>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="w">    </span><span class="n">t_prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_final</span><span class="p">;</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>本例线性化 3 次后停止，第 3 次只比第 2 次缩短了 0.026 s，不到 1%：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>linearization 1: t_f = 2.9074 s
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>linearization 2: t_f = 2.6688 s
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>linearization 3: t_f = 2.6433 s
+</code></pre></div>
+<p>COPP3-SOCP 的流程相同，只是问题中多一个目标列表，见<a href="convex-objective.html#copp3">一般凸目标</a>。</p>
+<h2 id="reference">第 1 次的参考曲线</h2>
+<p>第 1 次线性化的参考曲线 <span class="arithmatex">\(a_\text{lin}\)</span> 每个离散点一个值，长度等于求解区间的离散点数。</p>
+<ul>
+<li><strong>一般用 TOPP2-RA 的结果。</strong> 三阶问题多了加加速度等三阶约束，它的解一般不会超过 TOPP2-RA 的结果，所以直接线性化带来的 <span class="arithmatex">\(a\le 3a_\text{lin}\)</span> 限制不起作用。这个结果在第 1 步已经求出，也不需要调参。</li>
+<li><strong>参考曲线影响第 1 次的结果，也影响能否求解。</strong> 只要求解成功，结果就满足约束；但参考曲线离解越远，结果越保守。参考曲线不合适时，线性化后的问题还可能无解，起止状态不是静止时尤其如此（见<a href="../formulation/solver-guarantees.html#iteration">迭代</a>）。下表是快速上手的例子中几种参考曲线的终端时间（s），第 2 次起用自适应线性化：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参考曲线</th>
+<th style="text-align: right;">第 1 次</th>
+<th style="text-align: right;">第 2 次</th>
+<th style="text-align: right;">第 3 次</th>
+<th style="text-align: right;">第 5 次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOPP2-RA 的结果</td>
+<td style="text-align: right;">2.907</td>
+<td style="text-align: right;">2.669</td>
+<td style="text-align: right;">2.643</td>
+<td style="text-align: right;">2.637</td>
+</tr>
+<tr>
+<td>TOPP2-RA 结果的 0.1 倍</td>
+<td style="text-align: right;">4.462</td>
+<td style="text-align: right;">2.660</td>
+<td style="text-align: right;">2.638</td>
+<td style="text-align: right;">2.637</td>
+</tr>
+<tr>
+<td>TOPP2-RA 结果的 10 倍</td>
+<td style="text-align: right;">4.296</td>
+<td style="text-align: right;">2.745</td>
+<td style="text-align: right;">2.666</td>
+<td style="text-align: right;">2.638</td>
+</tr>
+<tr>
+<td>常数：上述结果的平均值</td>
+<td style="text-align: right;">2.701</td>
+<td style="text-align: right;">2.639</td>
+<td style="text-align: right;">2.637</td>
+<td style="text-align: right;">2.637</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>参考曲线太小，解会被压住；太大，线性化偏保守。</strong> 取 0.1 倍时，解处处不能超过参考曲线的 3 倍，第 1 次用时 4.462 s；取 10 倍时，切线离解太远，第 1 次用时 4.296 s，之后收敛得也慢。</li>
+<li><strong>迭代后差别很快变小</strong>，表中各种参考曲线到第 5 次的结果几乎相同。本例中常数参考曲线的第 1 次结果比 TOPP2-RA 的结果还好，但常数在解比它大 3 倍以上的地方会把解压住；TOPP2-RA 的结果一般不低于三阶的解，没有这个问题，所以适合作为默认的选择。</li>
+<li><strong>已有三阶结果时，用它作参考曲线</strong>，同时传入它的 <span class="arithmatex">\(b\)</span>，直接做自适应线性化。例如重新求解路径的一部分时，以整条路径三阶结果的相应部分为参考，见<a href="boundary.html#junction-3rd">三阶算法的衔接</a>。</li>
+</ul>
+<h2 id="amax-substitute">替换 <em>a</em> 的上界</h2>
+<p><code>amax_substitute</code> 用给定的曲线（一般是 TOPP2-RA 的结果）替换各离散点上 <span class="arithmatex">\(a\)</span> 的上界，即速度约束等一阶约束给出的上界。三阶问题的解一般不会超过 TOPP2-RA 的结果，所以替换后结果几乎不变，只是缩小了搜索范围。它的主要作用是让自适应线性化起作用：</p>
+<ul>
+<li><strong>自适应线性化要用到有限的上界。</strong> 有余量的约束行要在 <span class="arithmatex">\(a\)</span> 的上界处线性化；某个离散点上没有速度约束等一阶约束时，上界是无穷大，这些行只能退回到直接线性化。快速上手的例子去掉速度约束后，不替换上界时第 2 次线性化的终端时间是 2.719 s，与直接线性化差不多；替换后是 2.669 s。</li>
+<li><strong>已有有限的上界时，替换与否结果几乎相同。</strong> 快速上手的例子有速度约束，替换与不替换，各次的终端时间相差不到 0.001 s。</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:5"><input checked="checked" id="rust_1" name="__tabbed_2" type="radio" /><input id="python_1" name="__tabbed_2" type="radio" /><input id="matlab_1" name="__tabbed_2" type="radio" /><input id="c_2" name="__tabbed_2" type="radio" /><input id="c_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="rust_1">Rust</label><label for="python_1">Python</label><label for="matlab_1">Matlab</label><label for="c_2">C++</label><label for="c_3">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">robot</span><span class="p">.</span><span class="n">constraints</span><span class="p">.</span><span class="n">amax_substitute</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w"> </span><span class="c1">// TOPP2-RA result on this robot, same boundary conditions</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">robot</span><span class="o">.</span><span class="n">constraints</span><span class="o">.</span><span class="n">amax_substitute</span><span class="p">(</span><span class="n">a_ra</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># TOPP2-RA result on this robot, same boundary conditions</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Matlab 中没有 <code>amax_substitute</code>，可以用底层一阶约束加入 <span class="arithmatex">\(a\le a_\text{ra}\)</span>，效果相同。底层一阶约束与原有的上界取较小值，不会放宽约束；它的上界必须为正，所以 <code>a_ra</code> 为 0 的点（静止的端点）改为 <code>inf</code>。<code>a_ra</code> 是列向量，要转置成行向量，见<a href="constraints.html#raw-velocity">合成速度</a>中的说明。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">amax</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">a_ra</span><span class="p">.</span><span class="o">'</span><span class="p">;</span><span class="w">         </span><span class="c">% TOPP2-RA result on this robot, same boundary conditions; 1-by-n</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">amax</span><span class="p">(</span><span class="n">amax</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">inf</span><span class="p">;</span><span class="w"> </span><span class="c">% the bound must be positive: no extra bound at the rest end points</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">robot</span><span class="p">.</span><span class="n">add_raw_constraint_1st</span><span class="p">(</span><span class="n">amax</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">robot</span><span class="p">.</span><span class="n">constraints</span><span class="p">().</span><span class="n">amax_substitute</span><span class="p">(</span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">  </span><span class="c1">// TOPP2-RA result on this robot, same boundary conditions</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="cm">/* TOPP2-RA result on this robot, same boundary conditions */</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_robot_amax_substitute</span><span class="p">(</span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">a_ra</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">a_ra</span><span class="p">.</span><span class="n">len</span><span class="p">},</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>使用时注意：</p>
+<ul>
+<li><strong>它是替换，不是取较小值。</strong> 传入的曲线比原来的上界大时，等于放宽了一阶约束，而且 <code>exceed_topp2</code>、<code>exceed_topp3</code> 按替换后的上界检查，发现不了。例如把快速上手的速度上限改为 0.3 m/s，求解 TOPP2-RA 后用结果的 2 倍调用 <code>amax_substitute</code>，再求解 TOPP2-RA，轴的速度最大达到 0.424 m/s，超出上限 41%，而 <code>exceed_topp2</code> 报告没有超出。所以只传入在同一个 <code>Robot</code>、同样的约束下求出的 TOPP2-RA 结果；想避免误用，也可以像 Matlab 那样用底层一阶约束加入 <span class="arithmatex">\(a\le a_\text{ra}\)</span>（各语言的写法见<a href="constraints.html#raw-velocity">合成速度</a>），它与原有的上界取较小值，不会放宽约束。</li>
+<li><strong>边界条件要相同。</strong> 三阶问题的起止状态不是静止时，TOPP2-RA 也要用同样的 <span class="arithmatex">\(a\)</span> 边界求解。从静止求出的 TOPP2-RA 结果在起止段偏低，用它替换上界，可能把三阶问题的一部分解排除在外。</li>
+<li><strong>替换的是 <code>Robot</code> 中存储的约束</strong>，之后在这个 <code>Robot</code> 上的求解都使用替换后的上界。</li>
+</ul>
+<h2 id="modes">直接线性化与自适应线性化</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>直接线性化</th>
+<th>自适应线性化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考</td>
+<td><span class="arithmatex">\(a_\text{lin}\)</span></td>
+<td>上一次三阶结果的 <span class="arithmatex">\(a\)</span> 和 <span class="arithmatex">\(b\)</span></td>
+</tr>
+<tr>
+<td>线性化的位置</td>
+<td>每个离散点上的所有约束行都在 <span class="arithmatex">\(a_{\text{lin},k}\)</span> 处</td>
+<td>每一行各自选取：有余量的行取得高，接近上限的行留在参考点附近</td>
+</tr>
+<tr>
+<td>限制</td>
+<td><span class="arithmatex">\(a_k\le 3a_{\text{lin},k}\)</span></td>
+<td>没有这个限制</td>
+</tr>
+<tr>
+<td>一般用于</td>
+<td>第 1 次线性化</td>
+<td>第 2 次起</td>
+</tr>
+</tbody>
+</table>
+<p>两种方式下，上一次的结果在新的线性化问题中都仍然可行，所以以它为参考重新线性化，目标值不会变差。在快速上手的例子中，两种方式各次的终端时间（s）如下：</p>
+<table>
+<thead>
+<tr>
+<th>线性化次数</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 2 次起自适应</td>
+<td style="text-align: right;">2.907</td>
+<td style="text-align: right;">2.669</td>
+<td style="text-align: right;">2.643</td>
+<td style="text-align: right;">2.638</td>
+<td style="text-align: right;">2.637</td>
+</tr>
+<tr>
+<td>始终直接</td>
+<td style="text-align: right;">2.907</td>
+<td style="text-align: right;">2.719</td>
+<td style="text-align: right;">2.652</td>
+<td style="text-align: right;">2.638</td>
+<td style="text-align: right;">2.637</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>自适应线性化收敛更快</strong>，最终两者收敛到同一个值。从静止出发、停到静止的问题中，起止段的 <span class="arithmatex">\(a\)</span> 接近 0，直接线性化的 <span class="arithmatex">\(a\le 3a_\text{lin}\)</span> 在这里限制最明显。<span class="arithmatex">\(a\)</span> 始终远离 0 时，两者的结果很接近。</li>
+<li><strong>两者每次的计算时间相近</strong>，本例都约 0.1 s。</li>
+<li><strong><span class="arithmatex">\(b\)</span> 参考曲线要来自三阶求解的结果</strong>，与 <span class="arithmatex">\(a\)</span> 参考曲线取自同一个结果，长度相同（长度不同时报错）。TOPP2-RA 结果的 <span class="arithmatex">\(b\)</span> 按区间定义，不满足三阶的离散关系，不能代替：本例用 TOPP2-RA 结果差分得到的 <span class="arithmatex">\(b\)</span> 做自适应线性化，第 1 次的终端时间从 2.907 s 变成了 4.584 s。</li>
+<li><strong>自适应线性化要用到 <em>a</em> 的有限上界</strong>，见<a href="#amax-substitute">替换 <em>a</em> 的上界</a>。</li>
+</ul>
+<h2 id="iterations">迭代次数与收敛判断</h2>
+<ul>
+<li><strong>一般线性化 2～3 次。</strong> 第 2 次通常就能追回大部分差距：快速上手的例子中，第 1 次比收敛值多 10.2%，第 2 次多 1.2%，第 3 次多 0.23%（见<a href="../get-started/quickstart.html#topp3-step-4">线性化次数与终端时间</a>）。加加速度约束越紧，第 1 次越保守，多迭代一两次越划算，见<a href="../examples/second-vs-third.html#results">二阶与三阶对比</a>。</li>
+<li><strong>按相邻两次的改进判断收敛。</strong> TOPP3-SOCP 看终端时间，如上面的代码。COPP3-SOCP 的目标不只是时间，看目标值的改进：expert 版本的求解函数（<code>solve_expert</code>，Rust、C 中为 <code>copp3_socp_expert</code>）在结果中给出目标值。</li>
+<li><strong>计算时间与次数成正比。</strong> 本例每次约 0.1 s。计算时间有上限时，固定次数（例如 2 次）更容易估计耗时。</li>
+<li><strong>每一次的结果都可以直接使用。</strong> 后面某次求解失败时，可以直接使用上一次的结果。</li>
+<li><strong>TOPP3-LP 的迭代方式相同</strong>，本例各次的终端时间与 TOPP3-SOCP 相同，每次约 0.07 s；它只保证 <span class="arithmatex">\(\int a\,\mathrm{d}s\)</span> 不变差，见<a href="../formulation/solver-guarantees.html#iteration">迭代</a>。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="convex-objective.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 一般凸目标">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                一般凸目标
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="output-sampling.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 输出到控制周期">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                输出到控制周期
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/mathjax/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/copp-tabs.js"></script>
+      
+        <script src="../../javascripts/code-copy.js"></script>
+      
+        <script src="../../javascripts/toc-cleanup.js"></script>
+      
+    
+  </body>
+</html>

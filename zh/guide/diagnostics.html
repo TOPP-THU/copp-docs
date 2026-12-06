@@ -1,0 +1,2466 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.copp.pro/zh/guide/diagnostics.html">
+      
+      
+        <link rel="prev" href="verify.html">
+      
+      
+        <link rel="next" href="../examples/planar-contour.html">
+      
+      
+        
+          <link rel="alternate" href="../../guide/diagnostics.html" hreflang="en">
+        
+          <link rel="alternate" href="diagnostics.html" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>诊断与日志 - COPP 文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../index.html" title="COPP 文档" class="md-header__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            COPP 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              诊断与日志
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../guide/diagnostics.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="diagnostics.html" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+    
+      <div class="md-header__source">
+        
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../get-started/install.html" class="md-tabs__link">
+          
+  
+  
+  安装与上手
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/install.html" class="copp-tabs-menu__link">
+          安装指南
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/quickstart.html" class="copp-tabs-menu__link">
+          快速上手
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="path.html" class="md-tabs__link">
+          
+  
+  
+  使用指南
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="path.html" class="copp-tabs-menu__link">
+          构造路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="grid.html" class="copp-tabs-menu__link">
+          离散网格
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="constraints.html" class="copp-tabs-menu__link">
+          设置约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="boundary.html" class="copp-tabs-menu__link">
+          边界条件
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="choose-solver.html" class="copp-tabs-menu__link">
+          选择求解器
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="convex-objective.html" class="copp-tabs-menu__link">
+          一般凸目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="third-order.html" class="copp-tabs-menu__link">
+          三阶工作流
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="output-sampling.html" class="copp-tabs-menu__link">
+          输出到控制周期
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="verify.html" class="copp-tabs-menu__link">
+          结果核验
+        </a>
+      </li>
+    
+  
+    
+      
+      
+        
+      
+      <li class="copp-tabs-menu__item copp-tabs-menu__item--active">
+        <a href="diagnostics.html" class="copp-tabs-menu__link">
+          诊断与日志
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/planar-contour.html" class="md-tabs__link">
+          
+  
+  
+  案例
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/planar-contour.html" class="copp-tabs-menu__link">
+          平面轮廓：进给速度与限速区
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/six-axis.html" class="copp-tabs-menu__link">
+          六轴关节路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/second-vs-third.html" class="copp-tabs-menu__link">
+          二阶与三阶对比
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/torque-thermal.html" class="copp-tabs-menu__link">
+          力矩约束与热能目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/polyline-fitting.html" class="copp-tabs-menu__link">
+          密集折线容差拟合
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../formulation/notation.html" class="md-tabs__link">
+          
+  
+  
+  数学定义
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/notation.html" class="copp-tabs-menu__link">
+          符号与约定
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/problem.html" class="copp-tabs-menu__link">
+          路径参数化问题
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/constraints.html" class="copp-tabs-menu__link">
+          约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/objectives.html" class="copp-tabs-menu__link">
+          目标函数
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/discretization.html" class="copp-tabs-menu__link">
+          离散化
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/solver-guarantees.html" class="copp-tabs-menu__link">
+          求解器的问题形式与保证
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/time-reconstruction.html" class="copp-tabs-menu__link">
+          输出与时间重建
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/api.html" class="md-tabs__link">
+          
+  
+  
+  API 参考
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/api.html" class="copp-tabs-menu__link">
+          各语言 API 文档
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/oss-vs-pro.html" class="copp-tabs-menu__link">
+          开源版与 PRO
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/citing.html" class="copp-tabs-menu__link">
+          引用
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  调优与排障
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="COPP 文档" class="md-nav__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    COPP 文档
+  </label>
+  
+    <div class="md-nav__source">
+      
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与上手
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安装与上手
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="path.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构造路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="grid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散网格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设置约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="boundary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    边界条件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="choose-solver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选择求解器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="convex-objective.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一般凸目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="third-order.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三阶工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="output-sampling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出到控制周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verify.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    结果核验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    诊断与日志
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="diagnostics.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    诊断与日志
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各语言的错误类型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        日志
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="日志">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        日志级别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clarabel-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clarabel 的迭代过程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        输出位置
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-last-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C 接口的 last error
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    案例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    案例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/planar-contour.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平面轮廓：进给速度与限速区
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/six-axis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    六轴关节路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/second-vs-third.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二阶与三阶对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/torque-thermal.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力矩约束与热能目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/polyline-fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    密集折线容差拟合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学定义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学定义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/notation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    符号与约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路径参数化问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/objectives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目标函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/discretization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/solver-guarantees.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    求解器的问题形式与保证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/time-reconstruction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出与时间重建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各语言 API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/oss-vs-pro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开源版与 PRO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/citing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调优与排障
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各语言的错误类型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        日志
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="日志">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        日志级别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clarabel-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clarabel 的迭代过程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        输出位置
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-last-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C 接口的 last error
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">诊断与日志</h1>
+<p>出错时，COPP 在每种语言中都会给出一条错误信息，说明是哪个函数、因为什么失败。需要了解求解过程时，可以打开日志。本页说明各语言怎样捕获和区分错误，日志有哪些级别、输出到哪里，以及 C 接口怎样取得详细的错误信息。</p>
+<h2 id="errors">各语言的错误类型</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>出错时</th>
+<th>区分错误的来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust</td>
+<td>返回 <code>Err(CoppError)</code></td>
+<td><code>CoppError</code> 的变体，例如 <code>ConstraintError</code>（约束）、<code>PathError</code>（路径）、<code>Infeasible</code>（无解）、<code>ClarabelSolverStatus</code>（Clarabel 没有正常结束）</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>抛出 <code>copp.CoppError</code></td>
+<td>约束、路径方面的错误是它的子类 <code>copp.ConstraintError</code>、<code>copp.PathError</code>；参数的类型、取值等由 Python 层检查的错误是 <code>ValueError</code> 等标准异常</td>
+</tr>
+<tr>
+<td>Matlab</td>
+<td><code>error</code></td>
+<td>错误标识符，例如 <code>copp:ConstraintError</code>、<code>copp:PathError</code>、<code>copp:SolverError</code>、<code>copp:RobotDynamicsError</code>、<code>copp:InvalidArgument</code></td>
+</tr>
+<tr>
+<td>C++</td>
+<td>抛出 <code>copp::Error</code>（派生自 <code>std::runtime_error</code>）</td>
+<td>只能从 <code>what()</code> 的文字区分，<code>status()</code> 只分 <code>invalid_input</code>、<code>bridge_error</code> 两类</td>
+</tr>
+<tr>
+<td>C</td>
+<td>返回不等于 <code>COPP_STATUS_OK</code> 的状态码</td>
+<td>状态码按来源分段：200～299 是约束，300～399 是路径，400～499 是求解器，500 是逆动力学；1～6 是空指针、长度或形状不对等通用错误，100 是读写文件出错</td>
+</tr>
+</tbody>
+</table>
+<p>错误信息的文字在各语言中相同，先是报告错误的函数，然后是原因。例如把快速上手例子中起点的 <span class="arithmatex">\(a\)</span> 改为 100，TOPP2-RA 报告：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>topp2_ra reported an infeasibility: The reachable set is empty at index 1 during the forward pass where a_max = 6.884087922298041, a_min = 15.809211431813985
+</code></pre></div>
+<p>它指出在离散点 1 的前向计算中，可达集的上界 6.88 小于下界 15.8，即从这个起点状态出发，到离散点 1 时已经不能满足约束。原因是起点的 <span class="arithmatex">\(a\)</span> 太大，见<a href="boundary.html#limits">边界值的限制</a>。</p>
+<p>下面的代码沿用快速上手二阶部分的变量，捕获这个错误并打印错误信息。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="rust" name="__tabbed_1" type="radio" /><input id="python" name="__tabbed_1" type="radio" /><input id="matlab" name="__tabbed_1" type="radio" /><input id="c" name="__tabbed_1" type="radio" /><input id="c_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="rust">Rust</label><label for="python">Python</label><label for="matlab">Matlab</label><label for="c">C++</label><label for="c_1">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><code>CoppError</code> 在 <code>copp::diag</code> 中。用 <code>?</code> 把错误一直传到 <code>main</code> 时，程序退出前打印的也是这段文字。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">fast_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Topp2ProblemBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)).</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kd">let</span><span class="w"> </span><span class="n">ra_options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReachSet2OptionsBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">().</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">match</span><span class="w"> </span><span class="n">topp2_ra</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fast_start</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ra_options</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"solved: {} stations"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">len</span><span class="p">()),</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">CoppError</span><span class="p">::</span><span class="n">Infeasible</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span><span class="w"> </span><span class="n">detail</span><span class="p">))</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">eprintln!</span><span class="p">(</span><span class="s">"{solver}: no feasible solution: {detail}"</span><span class="p">),</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">eprintln!</span><span class="p">(</span><span class="s">"{error}"</span><span class="p">),</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">fast_start</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp2_ra</span><span class="o">.</span><span class="n">Problem</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">robot</span><span class="o">.</span><span class="n">constraints</span><span class="p">,</span> <span class="n">idx_s_interval</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">a_boundary</span><span class="o">=</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp2_ra</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">fast_start</span><span class="p">,</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp2_ra</span><span class="o">.</span><span class="n">Options</span><span class="p">())</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">except</span> <span class="n">copp</span><span class="o">.</span><span class="n">ConstraintError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>   <span class="c1"># constraint data: shapes, station ranges, path derivatives</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"constraint error:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">except</span> <span class="n">copp</span><span class="o">.</span><span class="n">CoppError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>         <span class="c1"># any other error reported by the COPP core</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"COPP error:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>这个错误的标识符是 <code>copp:SolverError</code>，<code>err.message</code> 的开头还有状态码的说明 <code>solver error: infeasible:</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">fast_start</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp2_ra</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="n">idx_s_interval</span><span class="p">=[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">],</span><span class="w"> </span><span class="n">a_boundary</span><span class="p">=[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]);</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">try</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp2_ra</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">fast_start</span><span class="p">,</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp2_ra</span><span class="p">.</span><span class="n">Options</span><span class="p">());</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">catch</span><span class="w"> </span><span class="n">err</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">"%s\n%s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">.</span><span class="n">identifier</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">.</span><span class="n">message</span><span class="p">);</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">end</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>不想处理异常时，把 <code>copp::no_throw</code> 作为最后一个参数，函数不抛出异常，而是返回 <code>copp::Expected&lt;T&gt;</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">topp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">copp</span><span class="o">::</span><span class="nn">solver</span><span class="o">::</span><span class="nn">topp2_ra</span><span class="p">;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">topp2</span><span class="o">::</span><span class="n">Problem</span><span class="w"> </span><span class="n">fast_start</span><span class="p">{</span><span class="n">robot</span><span class="p">.</span><span class="n">constraints</span><span class="p">(),</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">IndexInterval</span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">Boundary2</span><span class="p">{</span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}};</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">try</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">topp2</span><span class="o">::</span><span class="n">solve</span><span class="p">(</span><span class="n">fast_start</span><span class="p">);</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">}</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">Error</span><span class="w"> </span><span class="o">&amp;</span><span class="n">error</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">{</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">auto</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">topp2</span><span class="o">::</span><span class="n">solve</span><span class="p">(</span><span class="n">fast_start</span><span class="p">,</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">no_throw</span><span class="p">);</span><span class="w">  </span><span class="c1">// no exception</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">result</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">{</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">error</span><span class="p">().</span><span class="n">message</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>ra_options</code> 是快速上手中的 TOPP2-RA 选项。<code>copp_status_message</code> 只给出状态码的简短说明，这里是 <code>solver error: infeasible</code>（状态码 400）；详细信息要用 <code>copp_last_error_message</code> 读取，见 <a href="#c-last-error">C 接口的 last error</a>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Topp2Problem</span><span class="w"> </span><span class="n">fast_start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">NUM_S</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">};</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">struct</span><span class="w"> </span><span class="nc">CoppVecF64</span><span class="w"> </span><span class="n">a_fast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">enum</span><span class="w"> </span><span class="n">CoppStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">topp2_ra</span><span class="p">(</span><span class="n">fast_start</span><span class="p">,</span><span class="w"> </span><span class="n">ra_options</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a_fast</span><span class="p">);</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">COPP_STATUS_OK</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">{</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"%s (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">copp_status_message</span><span class="p">(</span><span class="n">status</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">copp_last_error_message</span><span class="p">());</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">}</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">copp_vec_f64_free</span><span class="p">(</span><span class="n">a_fast</span><span class="p">);</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>不同来源的错误，信息的详细程度不同：</p>
+<ul>
+<li><strong>约束、路径的输入错误在设置时就会报告</strong>，并指出具体的问题，例如 <code>s</code> 不是严格递增时，报告 <code>`s` must be strictly increasing; first violation at local index 0.</code> 这样的信息。</li>
+<li><strong>TOPP2-RA 指出出错的离散点，以及是在前向还是后向计算中</strong>，如上例。</li>
+<li><strong>基于 Clarabel 的求解器（COPP2-SOCP 和三阶求解器）只报告 Clarabel 的结束状态</strong>，例如 <code>topp3_socp reported a failure in Clarabel solver with status PrimalInfeasible</code>，不指出位置。这时可以先用 TOPP2-RA 在同样的约束和边界条件上求解，见<a href="choose-solver.html#tradeoffs">开源算法之间的取舍</a>。另外，expert 版本的求解函数在状态不被接受时不报错，而是返回 Clarabel 的结束状态、迭代次数和残差，可以用来查看求解停在了哪里。</li>
+</ul>
+<h2 id="logging">日志</h2>
+<h3 id="levels">日志级别</h3>
+<p>日志在每个求解器的选项中分别打开，选项名为 <code>verbosity</code>，默认为 Silent，不输出任何内容。</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>输出的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silent（默认）</td>
+<td>不输出</td>
+</tr>
+<tr>
+<td>Summary</td>
+<td>求解的开始、结束和用时；基于 Clarabel 的求解器还给出 Clarabel 的结束状态</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>另外给出求解过程的细节：TOPP2-RA 逐个离散点报告可达集退化、数值修复等情况；基于 Clarabel 的求解器给出问题的规模</td>
+</tr>
+<tr>
+<td>Trace</td>
+<td>另外给出每一步的中间结果，例如 TOPP2-RA 每个离散点的可达集</td>
+</tr>
+</tbody>
+</table>
+<p>下面的写法替换快速上手中相应的选项，把 TOPP2-RA 和 TOPP3-SOCP 的日志级别设为 Summary：</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:5"><input checked="checked" id="rust_1" name="__tabbed_2" type="radio" /><input id="python_1" name="__tabbed_2" type="radio" /><input id="matlab_1" name="__tabbed_2" type="radio" /><input id="c_2" name="__tabbed_2" type="radio" /><input id="c_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="rust_1">Rust</label><label for="python_1">Python</label><label for="matlab_1">Matlab</label><label for="c_2">C++</label><label for="c_3">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><code>Verbosity</code> 在 <code>copp::diag</code> 中。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">ra_options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReachSet2OptionsBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">().</span><span class="n">verbosity</span><span class="p">(</span><span class="n">Verbosity</span><span class="p">::</span><span class="n">Summary</span><span class="p">).</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kd">let</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClarabelOptionsBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="p">.</span><span class="n">verbosity</span><span class="p">(</span><span class="n">Verbosity</span><span class="p">::</span><span class="n">Summary</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="p">.</span><span class="n">allow_almost_solved</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>verbosity</code> 也可以写成 <code>copp.Verbosity.SUMMARY</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ra_options</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp2_ra</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">verbosity</span><span class="o">=</span><span class="s2">"summary"</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">options</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp3_socp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">verbosity</span><span class="o">=</span><span class="s2">"summary"</span><span class="p">,</span> <span class="n">allow_almost_solved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">ra_options</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp2_ra</span><span class="p">.</span><span class="n">Options</span><span class="p">(</span><span class="n">verbosity</span><span class="p">=</span><span class="s">"summary"</span><span class="p">);</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">options</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp3_socp</span><span class="p">.</span><span class="n">Options</span><span class="p">(</span><span class="n">verbosity</span><span class="p">=</span><span class="s">"summary"</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">copp</span><span class="o">::</span><span class="n">solver</span><span class="o">::</span><span class="n">topp2_ra</span><span class="o">::</span><span class="n">Options</span><span class="w"> </span><span class="n">ra_options</span><span class="p">;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">ra_options</span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">Verbosity</span><span class="o">::</span><span class="n">Summary</span><span class="p">;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">copp</span><span class="o">::</span><span class="n">clarabel</span><span class="o">::</span><span class="n">Options</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">options</span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">Verbosity</span><span class="o">::</span><span class="n">Summary</span><span class="p">;</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">options</span><span class="p">.</span><span class="n">allow_almost_solved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Topp2RaOptions</span><span class="w"> </span><span class="n">ra_options</span><span class="p">;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">topp2_ra_default_options</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ra_options</span><span class="p">));</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">ra_options</span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COPP_VERBOSITY_SUMMARY</span><span class="p">;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">struct</span><span class="w"> </span><span class="nc">CoppClarabelOptions</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_clarabel_default_options</span><span class="p">(</span><span class="o">&amp;</span><span class="n">options</span><span class="p">));</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">options</span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COPP_VERBOSITY_SUMMARY</span><span class="p">;</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">options</span><span class="p">.</span><span class="n">allow_almost_solved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>求解时输出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>topp2_ra started: 0 &lt;= idx_s &lt;= 1000, a_start = 0, a_final = 0.
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>reach_set2 started: 0 &lt;= idx_s &lt;= 1000, a_start = 0, a_final = 0.
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Backward reachable set will be computed.
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>reach_set2: backward total elapsed time = 153 us.
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>topp2_ra: total elapsed time = 842 us.
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>topp3_socp started: 0 &lt;= idx_s &lt;= 1000, s_len = 1001, num_stationary=(1, 1).
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>topp3_socp: ready to solve with row/col/val/b/cones = 51907/51907/51907/24962/2001 and n_var = 4000.
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>topp3_socp: solve done, status = Solved, elapsed = 119 ms.
+</code></pre></div>
+<ul>
+<li><strong>Summary 每次求解只有几行，可以一直打开</strong>，用来确认用时，以及 Clarabel 的结束状态是 <code>Solved</code> 还是精度略低的 <code>AlmostSolved</code>。</li>
+<li><strong>TOPP2-RA 的 Debug、Trace 日志逐个离散点输出，会拖慢求解。</strong> 本例输出到文件时，Debug 级别约 700 行，Trace 约 1 万行，TOPP2-RA 的用时从 0.4 ms 分别增加到 3.5 ms、50 ms。基于 Clarabel 的求解器在各级别都只有十几行。</li>
+<li><strong>Debug 中的“退化”不一定是错误。</strong> TOPP2-RA 的 Debug 日志中经常出现 <code>degenerate</code>（可达集的上下界几乎相等）和 <code>Recovered the forward step</code>，在正常求解中也会大量出现。</li>
+</ul>
+<h3 id="clarabel-log">Clarabel 的迭代过程</h3>
+<p>COPP2-SOCP 和三阶求解器调用 Clarabel 求解锥规划。要看 Clarabel 每次迭代的残差、步长等，把日志级别设为 Debug 或 Trace，同时打开 Clarabel 设置中的 <code>verbose</code>。日志级别为 Silent 或 Summary 时，<code>verbose</code> 会被关掉，以免两层日志混在一起。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:5"><input checked="checked" id="rust_2" name="__tabbed_3" type="radio" /><input id="python_2" name="__tabbed_3" type="radio" /><input id="matlab_2" name="__tabbed_3" type="radio" /><input id="c_4" name="__tabbed_3" type="radio" /><input id="c_5" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="rust_2">Rust</label><label for="python_2">Python</label><label for="matlab_2">Matlab</label><label for="c_4">C++</label><label for="c_5">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>从默认选项中取出 Clarabel 设置再修改，不需要直接依赖 <code>clarabel</code> crate。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClarabelOptionsBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">().</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="n">clarabel_settings</span><span class="p">().</span><span class="n">clone</span><span class="p">();</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">settings</span><span class="p">.</span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="c1">// Clarabel's own iteration log</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kd">let</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClarabelOptionsBuilder</span><span class="p">::</span><span class="n">with_clarabel_setting</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="p">.</span><span class="n">verbosity</span><span class="p">(</span><span class="n">Verbosity</span><span class="p">::</span><span class="n">Debug</span><span class="p">)</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">settings</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">clarabel</span><span class="o">.</span><span class="n">Settings</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># Clarabel's own iteration log</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">options</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">topp3_socp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">verbosity</span><span class="o">=</span><span class="s2">"debug"</span><span class="p">,</span> <span class="n">clarabel_settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">settings</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">clarabel</span><span class="p">.</span><span class="n">Settings</span><span class="p">(</span><span class="n">verbose</span><span class="p">=</span><span class="nb">true</span><span class="p">);</span><span class="w">   </span><span class="c">% Clarabel's own iteration log</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">options</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">solver</span><span class="p">.</span><span class="n">topp3_socp</span><span class="p">.</span><span class="n">Options</span><span class="p">(</span><span class="n">verbosity</span><span class="p">=</span><span class="s">"debug"</span><span class="p">,</span><span class="w"> </span><span class="n">clarabel_settings</span><span class="p">=</span><span class="nb">settings</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">copp</span><span class="o">::</span><span class="n">clarabel</span><span class="o">::</span><span class="n">Options</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">options</span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">Verbosity</span><span class="o">::</span><span class="n">Debug</span><span class="p">;</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">options</span><span class="p">.</span><span class="n">clarabel_settings</span><span class="p">.</span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">  </span><span class="c1">// Clarabel's own iteration log</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">CoppClarabelOptions</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_clarabel_default_options</span><span class="p">(</span><span class="o">&amp;</span><span class="n">options</span><span class="p">));</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">options</span><span class="p">.</span><span class="n">verbosity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COPP_VERBOSITY_DEBUG</span><span class="p">;</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">options</span><span class="p">.</span><span class="n">clarabel_settings</span><span class="p">.</span><span class="n">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="cm">/* Clarabel's own iteration log */</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Clarabel 先打印问题规模和设置，然后每次迭代一行，最后给出结束状态。快速上手中第 1 次线性化的求解如下（中间省略）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>iter    pcost        dcost       gap       pres      dres      k/t        μ       step
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>---------------------------------------------------------------------------------------------
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  0  +0.0000e+00  -8.5599e+07  8.56e+07  9.92e-01  1.40e-05  1.00e+00  1.91e+06   ------
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  1  +1.0802e+06  -1.3099e+08  1.22e+02  9.95e-01  2.36e-05  2.97e+06  1.26e+06  9.90e-01
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a> 34  +2.9085e+00  +2.9085e+00  7.87e-08  3.16e-12  2.40e-10  1.37e-11  1.91e-06  9.86e-01
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a> 35  +2.9085e+00  +2.9085e+00  9.48e-10  3.81e-14  2.59e-10  1.65e-13  2.30e-08  9.88e-01
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>---------------------------------------------------------------------------------------------
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>Terminated with status = Solved
+</code></pre></div>
+<h3 id="output">输出位置</h3>
+<p>日志默认写到进程的标准输出。只有 Rust 可以改到别处。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:5"><input checked="checked" id="rust_3" name="__tabbed_4" type="radio" /><input id="python_3" name="__tabbed_4" type="radio" /><input id="matlab_3" name="__tabbed_4" type="radio" /><input id="c_6" name="__tabbed_4" type="radio" /><input id="c_7" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="rust_3">Rust</label><label for="python_3">Python</label><label for="matlab_3">Matlab</label><label for="c_6">C++</label><label for="c_7">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><code>copp::diag::set_verbosity_output</code> 可以把日志改为追加写入文件，每行带时间和级别；也可以交给 <code>log</code> 门面，Summary、Debug、Trace 分别对应 <code>info</code>、<code>debug</code>、<code>trace</code>，这时程序中要先初始化一个 logger，例如 <code>env_logger</code>。这是整个进程的设置，对所有求解器都起作用。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">use</span><span class="w"> </span><span class="n">copp</span><span class="p">::</span><span class="n">diag</span><span class="p">::{</span><span class="n">VerbosityOutput</span><span class="p">,</span><span class="w"> </span><span class="n">set_verbosity_output</span><span class="p">};</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1">// append to a file; missing directories are created</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">set_verbosity_output</span><span class="p">(</span><span class="n">VerbosityOutput</span><span class="p">::</span><span class="n">File</span><span class="p">(</span><span class="s">"logs/copp.log"</span><span class="p">.</span><span class="n">into</span><span class="p">()))</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div>
+<p>TOPP2-RA 在 Summary 级别写入文件的内容如下（节选）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>[2026-12-05 21:13:18.778] [INFO] reach_set2 started: 0 &lt;= idx_s &lt;= 1000, a_start = 0, a_final = 0.
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>[2026-12-05 21:13:18.778] [INFO] Backward reachable set will be computed.
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>[2026-12-05 21:13:18.778] [INFO] reach_set2: backward total elapsed time = 379 us.
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>[2026-12-05 21:13:18.778] [INFO] topp2_ra: total elapsed time = 1.738 ms.
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>日志由底层库直接写到进程的标准输出，不经过 <code>sys.stdout</code>，所以 <code>contextlib.redirect_stdout</code> 等方法捕获不到。需要保存时，在启动 Python 时重定向输出，例如 <code>python plan.py &gt; plan.log</code>。</p>
+</div>
+<div class="tabbed-block">
+<p>日志由底层库直接写到 MATLAB 进程的标准输出，不会显示在命令行窗口中。需要查看日志时，从终端用 <code>matlab -batch</code> 运行脚本。</p>
+</div>
+<div class="tabbed-block">
+<p>日志写到进程的标准输出，可以在启动程序时重定向，例如 <code>./plan &gt; plan.log</code>。</p>
+</div>
+<div class="tabbed-block">
+<p>日志写到进程的标准输出，可以在启动程序时重定向，例如 <code>./plan &gt; plan.log</code>。</p>
+</div>
+</div>
+</div>
+<p>程序自己的输出（Python 的 <code>print</code>、C 的 <code>printf</code> 等）重定向到文件时有缓冲，与日志的先后顺序可能对不上。需要对照时，在求解前刷新自己的输出，例如 Python 中用 <code>print(..., flush=True)</code>，C 中调用 <code>fflush(stdout)</code>。</p>
+<h2 id="c-last-error">C 接口的 last error</h2>
+<p>C 接口的每个函数都返回 <code>enum CoppStatus</code>。状态码只说明错误的类别，<code>copp_status_message</code> 给出它的简短说明，例如 <code>solver error: infeasible</code>；具体原因，例如上例中 <code>The reachable set is empty at index 1 ...</code> 这样的信息，要从 last error 中读取。</p>
+<ul>
+<li><strong><code>copp_last_error_message()</code> 返回最近一次失败的详细信息</strong>（UTF-8 字符串），<code>copp_last_error_code()</code> 返回对应的状态码。</li>
+<li><strong>成功的调用会清空 last error</strong>，所以要在失败之后、调用其他 COPP 函数之前读取。返回的指针也只在下一次调用 COPP 函数之前有效；需要保留时，用 <code>copp_last_error_message_copy</code> 复制到自己的缓冲区。</li>
+<li><strong>last error 按线程保存</strong>，要在出错的线程上读取。</li>
+<li><strong>回调函数出错时也可以写入原因。</strong> 逆动力学等回调函数返回非 OK 的状态之前，先用 <code>copp_set_last_error_message(status, message)</code> 写入原因，这段文字会出现在求解函数报告的错误信息中。</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:5"><input checked="checked" id="rust_4" name="__tabbed_5" type="radio" /><input id="python_4" name="__tabbed_5" type="radio" /><input id="matlab_4" name="__tabbed_5" type="radio" /><input id="c_8" name="__tabbed_5" type="radio" /><input id="c_9" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="rust_4">Rust</label><label for="python_4">Python</label><label for="matlab_4">Matlab</label><label for="c_8">C++</label><label for="c_9">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Rust 中详细信息就在返回的 <code>CoppError</code> 中，没有 last error。</p>
+</div>
+<div class="tabbed-block">
+<p>异常的文字中已经包含详细信息。</p>
+</div>
+<div class="tabbed-block">
+<p>Matlab 接口报错时已经读取了 last error，<code>err.message</code> 中包含详细信息。</p>
+</div>
+<div class="tabbed-block">
+<p><code>copp::Error::what()</code> 中已经包含详细信息。</p>
+</div>
+<div class="tabbed-block">
+<p>快速上手中的 <code>CHECK</code> 宏只打印了状态码的说明。改成下面这样，出错时还会打印详细信息：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">#define CHECK(call)                                                            \</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="cp">    do                                                                         \</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="cp">    {                                                                          \</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="cp">        enum CoppStatus status_ = (call);                                      \</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="cp">        if (status_ != COPP_STATUS_OK)                                         \</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="cp">        {                                                                      \</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="cp">            fprintf(stderr, "%s failed: %s: %s\n", #call,                      \</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="cp">                    copp_status_message(status_), copp_last_error_message());  \</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="cp">            goto cleanup;                                                      \</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="cp">        }                                                                      \</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="cp">    } while (0)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="verify.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 结果核验">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                结果核验
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../examples/planar-contour.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 平面轮廓：进给速度与限速区">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                平面轮廓：进给速度与限速区
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/mathjax/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/copp-tabs.js"></script>
+      
+        <script src="../../javascripts/code-copy.js"></script>
+      
+        <script src="../../javascripts/toc-cleanup.js"></script>
+      
+    
+  </body>
+</html>

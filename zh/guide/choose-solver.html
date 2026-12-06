@@ -1,0 +1,2191 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.copp.pro/zh/guide/choose-solver.html">
+      
+      
+        <link rel="prev" href="boundary.html">
+      
+      
+        <link rel="next" href="convex-objective.html">
+      
+      
+        
+          <link rel="alternate" href="../../guide/choose-solver.html" hreflang="en">
+        
+          <link rel="alternate" href="choose-solver.html" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>选择求解器 - COPP 文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../index.html" title="COPP 文档" class="md-header__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            COPP 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              选择求解器
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../guide/choose-solver.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="choose-solver.html" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+    
+      <div class="md-header__source">
+        
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../get-started/install.html" class="md-tabs__link">
+          
+  
+  
+  安装与上手
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/install.html" class="copp-tabs-menu__link">
+          安装指南
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/quickstart.html" class="copp-tabs-menu__link">
+          快速上手
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="path.html" class="md-tabs__link">
+          
+  
+  
+  使用指南
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="path.html" class="copp-tabs-menu__link">
+          构造路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="grid.html" class="copp-tabs-menu__link">
+          离散网格
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="constraints.html" class="copp-tabs-menu__link">
+          设置约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="boundary.html" class="copp-tabs-menu__link">
+          边界条件
+        </a>
+      </li>
+    
+  
+    
+      
+      
+        
+      
+      <li class="copp-tabs-menu__item copp-tabs-menu__item--active">
+        <a href="choose-solver.html" class="copp-tabs-menu__link">
+          选择求解器
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="convex-objective.html" class="copp-tabs-menu__link">
+          一般凸目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="third-order.html" class="copp-tabs-menu__link">
+          三阶工作流
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="output-sampling.html" class="copp-tabs-menu__link">
+          输出到控制周期
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="verify.html" class="copp-tabs-menu__link">
+          结果核验
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="diagnostics.html" class="copp-tabs-menu__link">
+          诊断与日志
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/planar-contour.html" class="md-tabs__link">
+          
+  
+  
+  案例
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/planar-contour.html" class="copp-tabs-menu__link">
+          平面轮廓：进给速度与限速区
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/six-axis.html" class="copp-tabs-menu__link">
+          六轴关节路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/second-vs-third.html" class="copp-tabs-menu__link">
+          二阶与三阶对比
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/torque-thermal.html" class="copp-tabs-menu__link">
+          力矩约束与热能目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/polyline-fitting.html" class="copp-tabs-menu__link">
+          密集折线容差拟合
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../formulation/notation.html" class="md-tabs__link">
+          
+  
+  
+  数学定义
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/notation.html" class="copp-tabs-menu__link">
+          符号与约定
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/problem.html" class="copp-tabs-menu__link">
+          路径参数化问题
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/constraints.html" class="copp-tabs-menu__link">
+          约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/objectives.html" class="copp-tabs-menu__link">
+          目标函数
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/discretization.html" class="copp-tabs-menu__link">
+          离散化
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/solver-guarantees.html" class="copp-tabs-menu__link">
+          求解器的问题形式与保证
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/time-reconstruction.html" class="copp-tabs-menu__link">
+          输出与时间重建
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/api.html" class="md-tabs__link">
+          
+  
+  
+  API 参考
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/api.html" class="copp-tabs-menu__link">
+          各语言 API 文档
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/oss-vs-pro.html" class="copp-tabs-menu__link">
+          开源版与 PRO
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/citing.html" class="copp-tabs-menu__link">
+          引用
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  调优与排障
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="COPP 文档" class="md-nav__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    COPP 文档
+  </label>
+  
+    <div class="md-nav__source">
+      
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与上手
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安装与上手
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="path.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构造路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="grid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散网格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设置约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="boundary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    边界条件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选择求解器
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="choose-solver.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选择求解器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二阶与三阶
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间最优与一般凸目标
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tradeoffs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开源算法之间的取舍
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="convex-objective.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一般凸目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="third-order.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三阶工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="output-sampling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出到控制周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verify.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    结果核验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="diagnostics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    诊断与日志
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    案例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    案例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/planar-contour.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平面轮廓：进给速度与限速区
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/six-axis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    六轴关节路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/second-vs-third.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二阶与三阶对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/torque-thermal.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力矩约束与热能目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/polyline-fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    密集折线容差拟合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学定义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学定义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/notation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    符号与约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路径参数化问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/objectives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目标函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/discretization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/solver-guarantees.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    求解器的问题形式与保证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/time-reconstruction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出与时间重建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各语言 API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/oss-vs-pro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开源版与 PRO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/citing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调优与排障
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二阶与三阶
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间最优与一般凸目标
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tradeoffs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开源算法之间的取舍
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">选择求解器</h1>
+<p>开源版有五个求解器。选择时依次回答两个问题：要不要限制加加速度，即二阶还是三阶；目标只有时间，还是还要考虑能耗、平缓程度等其他量，即时间最优还是一般凸目标。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>二阶：速度、加速度、力矩等约束</th>
+<th>三阶：另外还有加加速度等约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间最优</td>
+<td>TOPP2-RA</td>
+<td>TOPP3-SOCP、TOPP3-LP</td>
+</tr>
+<tr>
+<td>一般凸目标</td>
+<td>COPP2-SOCP</td>
+<td>COPP3-SOCP</td>
+</tr>
+</tbody>
+</table>
+<p>拿不准时，先用 TOPP2-RA：它最快，对约束和边界条件的检查也最直接。各求解器解的是什么问题、结果有什么保证，见<a href="../formulation/solver-guarantees.html">求解器的问题形式与保证</a>。</p>
+<h2 id="order">二阶与三阶</h2>
+<p>二阶算法只使用一阶、二阶约束（速度、加速度、力矩等）；三阶算法还使用三阶约束（加加速度等）。同一个 <code>Robot</code> 上设置了加加速度约束时，二阶算法会忽略这些约束，见<a href="constraints.html#kinds">约束的分类</a>。</p>
+<p>以快速上手的例子对比：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>二阶（TOPP2-RA）</th>
+<th>三阶（TOPP3-SOCP，线性化 2 次）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>终端时间</td>
+<td>2.337 s</td>
+<td>2.669 s（+14%）</td>
+</tr>
+<tr>
+<td>加速度</td>
+<td>可以跳变</td>
+<td>连续</td>
+</tr>
+<tr>
+<td>加加速度</td>
+<td>不受限制，按 1 ms 差分估计峰值约 1700 m/s³</td>
+<td>不超过 10 m/s³</td>
+</tr>
+<tr>
+<td>计算时间</td>
+<td>0.2 ms</td>
+<td>约 0.2 s（每次线性化约 0.1 s）</td>
+</tr>
+</tbody>
+</table>
+<p>计算时间在 Python 中测得，普通台式机，1001 个离散点。</p>
+<ul>
+<li><strong>二阶的优势是快。</strong> TOPP2-RA 求解一次不到 1 ms，耗时与离散点数成正比（见<a href="grid.html#count-time">终端时间与计算时间</a>），适合在线规划，或者需要反复求解、比较多种方案的场合。它的加速度会跳变，只能靠驱动器、控制器的滤波来平滑。</li>
+<li><strong>需要加速度连续、限制冲击时用三阶</strong>，例如加速度跳变会激起明显振动、增大跟踪误差的场合。</li>
+<li><strong>三阶的代价有两项。</strong> 一是用时增加，增加多少主要取决于加速度上限 <span class="arithmatex">\(A\)</span> 与加加速度上限 <span class="arithmatex">\(J\)</span> 之比 <span class="arithmatex">\(A/J\)</span>，即加速度从 0 升到上限所需的最短时间：在<a href="../examples/second-vs-third.html#results">二阶与三阶对比</a>的例子中，<span class="arithmatex">\(A/J\)</span> 不超过 0.1 s 时只多用约 3%，接近 1 s 时多用 63%。二是计算时间：每次线性化要解一次锥规划，一般线性化 2 次（见<a href="third-order.html">三阶工作流</a>），离散点增多时耗时比二阶增长得快。</li>
+<li><strong>长路径分段求解时</strong>，二阶可以用<a href="grid.html#receding-window">滚动窗口</a>；三阶的滚动窗口不能保证每个窗口都有解，见<a href="boundary.html#junction-3rd">三阶算法的衔接</a>。</li>
+</ul>
+<h2 id="objective">时间最优与一般凸目标</h2>
+<p>时间最优轨迹用时最短，代价是控制量经常贴着约束边界，在上限、下限之间来回切换。例如快速上手中三阶轨迹的加加速度，在部分区段正负来回振荡。一般凸目标把时间与热能耗散、力矩全变分、线性目标加权求和，用少量的时间换取能耗更低、变化更平缓的轨迹，例如：</p>
+<ul>
+<li>在<a href="../examples/second-vs-third.html#step-5">二阶与三阶对比</a>中，加一项权重很小的力矩全变分后，大幅值加加速度的正负切换从 710 次降到 100 次，用时只多 0.02%。</li>
+<li>在<a href="../examples/torque-thermal.html#results">力矩约束与热能目标</a>中，目标里加入热能耗散：权重取 1 时用时只多 1.2%，热能少 5%；权重取 10 时用时多 32%，热能少 37%。</li>
+</ul>
+<p>目标的种类、权重的选取和求解器的用法见<a href="convex-objective.html">一般凸目标</a>。</p>
+<p>只有时间一项目标时，凸目标求解器与时间最优求解器求解的是同一个问题：</p>
+<ul>
+<li><strong>二阶用 TOPP2-RA。</strong> 快速上手的例子中，COPP2-SOCP 只用时间目标求出的终端时间与 TOPP2-RA 相差 <span class="arithmatex">\(3\times10^{-6}\)</span>（相对值），耗时却是 58 ms 对 0.19 ms。</li>
+<li><strong>三阶两者都可以。</strong> COPP3-SOCP 只用时间目标时，结果与 TOPP3-SOCP 相同，耗时也相近。</li>
+</ul>
+<h2 id="tradeoffs">开源算法之间的取舍</h2>
+<p>下表是五个求解器在快速上手的例子上的表现。COPP 求解器只用时间目标，以便比较终端时间。三阶求解器都线性化 2 次，耗时指每次线性化（构造问题加求解）的时间，终端时间列出第 1 次、第 2 次线性化的结果。</p>
+<table>
+<thead>
+<tr>
+<th>求解器</th>
+<th>问题</th>
+<th style="text-align: right;">每次耗时</th>
+<th>终端时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOPP2-RA</td>
+<td>二阶时间最优</td>
+<td style="text-align: right;">0.19 ms</td>
+<td>2.337 s</td>
+</tr>
+<tr>
+<td>COPP2-SOCP</td>
+<td>二阶凸目标</td>
+<td style="text-align: right;">58 ms</td>
+<td>2.337 s</td>
+</tr>
+<tr>
+<td>TOPP3-SOCP</td>
+<td>三阶时间最优</td>
+<td style="text-align: right;">0.11 s</td>
+<td>2.907 s → 2.669 s</td>
+</tr>
+<tr>
+<td>TOPP3-LP</td>
+<td>三阶近似时间最优</td>
+<td style="text-align: right;">69 ms</td>
+<td>2.907 s → 2.669 s</td>
+</tr>
+<tr>
+<td>COPP3-SOCP</td>
+<td>三阶凸目标</td>
+<td style="text-align: right;">0.12 s</td>
+<td>2.907 s → 2.669 s</td>
+</tr>
+</tbody>
+</table>
+<p>TOPP2-RA 用可达性分析求解，不调用优化求解器；COPP2-SOCP 解一次锥规划，得到离散问题的最优解；三阶求解器每次线性化后解一次锥规划，TOPP3-LP 解的是线性规划。TOPP3-LP 以 <span class="arithmatex">\(\int a\,\mathrm{d}s\)</span> 最大近似时间最优，加加速度约束较紧时可能明显次优。</p>
+<p>除了速度和结果，还有几点区别：</p>
+<ul>
+<li><strong>不可行时的报告。</strong> TOPP2-RA 在可达性分析中发现不可行，会指出是哪个离散点、在前向还是后向计算中出的问题（例子见<a href="boundary.html#limits">边界值的限制</a>）。基于锥规划、线性规划的求解器只报告 Clarabel 的求解状态，例如 <code>PrimalInfeasible</code>、<code>InsufficientProgress</code>，不指出位置。所以三阶问题求解失败时，可以先用 TOPP2-RA 在同样的约束和边界条件上求解：如果它也报错，问题多半出在一阶、二阶约束或边界条件上。</li>
+<li><strong>数值精度。</strong> 锥规划、线性规划的结果在 Clarabel 的数值精度内满足约束；Clarabel 以精度略低的 <code>AlmostSolved</code> 状态结束时，是否接受由 <code>allow_almost_solved</code> 选项决定。无论用哪个求解器，都建议按<a href="verify.html">结果核验</a>检查结果。</li>
+<li><strong>计算预算。</strong> 需要在控制周期内或运动过程中完成规划时，二阶用 TOPP2-RA。三阶求解器的耗时是 TOPP2-RA 的数百倍以上，更适合离线规划，或者对计算时间要求不高的场合；减少耗时的方法见<a href="third-order.html">三阶工作流</a>；开源版的三阶求解器仍然太慢时，见<a href="../troubleshooting/index.html#slow-third-order">三阶问题计算太慢</a>。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="boundary.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 边界条件">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                边界条件
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="convex-objective.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 一般凸目标">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                一般凸目标
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/mathjax/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/copp-tabs.js"></script>
+      
+        <script src="../../javascripts/code-copy.js"></script>
+      
+        <script src="../../javascripts/toc-cleanup.js"></script>
+      
+    
+  </body>
+</html>

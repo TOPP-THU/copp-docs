@@ -1,0 +1,2384 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.copp.pro/zh/guide/verify.html">
+      
+      
+        <link rel="prev" href="output-sampling.html">
+      
+      
+        <link rel="next" href="diagnostics.html">
+      
+      
+        
+          <link rel="alternate" href="../../guide/verify.html" hreflang="en">
+        
+          <link rel="alternate" href="verify.html" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>结果核验 - COPP 文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../index.html" title="COPP 文档" class="md-header__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            COPP 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              结果核验
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../guide/verify.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="verify.html" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+    
+      <div class="md-header__source">
+        
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../get-started/install.html" class="md-tabs__link">
+          
+  
+  
+  安装与上手
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/install.html" class="copp-tabs-menu__link">
+          安装指南
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/quickstart.html" class="copp-tabs-menu__link">
+          快速上手
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="path.html" class="md-tabs__link">
+          
+  
+  
+  使用指南
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="path.html" class="copp-tabs-menu__link">
+          构造路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="grid.html" class="copp-tabs-menu__link">
+          离散网格
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="constraints.html" class="copp-tabs-menu__link">
+          设置约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="boundary.html" class="copp-tabs-menu__link">
+          边界条件
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="choose-solver.html" class="copp-tabs-menu__link">
+          选择求解器
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="convex-objective.html" class="copp-tabs-menu__link">
+          一般凸目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="third-order.html" class="copp-tabs-menu__link">
+          三阶工作流
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="output-sampling.html" class="copp-tabs-menu__link">
+          输出到控制周期
+        </a>
+      </li>
+    
+  
+    
+      
+      
+        
+      
+      <li class="copp-tabs-menu__item copp-tabs-menu__item--active">
+        <a href="verify.html" class="copp-tabs-menu__link">
+          结果核验
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="diagnostics.html" class="copp-tabs-menu__link">
+          诊断与日志
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/planar-contour.html" class="md-tabs__link">
+          
+  
+  
+  案例
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/planar-contour.html" class="copp-tabs-menu__link">
+          平面轮廓：进给速度与限速区
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/six-axis.html" class="copp-tabs-menu__link">
+          六轴关节路径
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/second-vs-third.html" class="copp-tabs-menu__link">
+          二阶与三阶对比
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/torque-thermal.html" class="copp-tabs-menu__link">
+          力矩约束与热能目标
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/polyline-fitting.html" class="copp-tabs-menu__link">
+          密集折线容差拟合
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../formulation/notation.html" class="md-tabs__link">
+          
+  
+  
+  数学定义
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/notation.html" class="copp-tabs-menu__link">
+          符号与约定
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/problem.html" class="copp-tabs-menu__link">
+          路径参数化问题
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/constraints.html" class="copp-tabs-menu__link">
+          约束
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/objectives.html" class="copp-tabs-menu__link">
+          目标函数
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/discretization.html" class="copp-tabs-menu__link">
+          离散化
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/solver-guarantees.html" class="copp-tabs-menu__link">
+          求解器的问题形式与保证
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/time-reconstruction.html" class="copp-tabs-menu__link">
+          输出与时间重建
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/api.html" class="md-tabs__link">
+          
+  
+  
+  API 参考
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/api.html" class="copp-tabs-menu__link">
+          各语言 API 文档
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/oss-vs-pro.html" class="copp-tabs-menu__link">
+          开源版与 PRO
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../reference/citing.html" class="copp-tabs-menu__link">
+          引用
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  调优与排障
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="COPP 文档" class="md-nav__button md-logo" aria-label="COPP 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    COPP 文档
+  </label>
+  
+    <div class="md-nav__source">
+      
+  
+  
+
+<a href="https://copp.pro/zh/" title="COPP 官网" aria-label="COPP 官网" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与上手
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安装与上手
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="path.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构造路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="grid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散网格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设置约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="boundary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    边界条件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="choose-solver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选择求解器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="convex-objective.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一般凸目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="third-order.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三阶工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="output-sampling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出到控制周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    结果核验
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="verify.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    结果核验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#exceed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        离散点上的检查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="离散点上的检查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exceed-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检查的内容
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceed-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        返回值与容差
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间域核验
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-vs-continuous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        离散约束与连续约束
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="diagnostics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    诊断与日志
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    案例
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    案例
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/planar-contour.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平面轮廓：进给速度与限速区
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/six-axis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    六轴关节路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/second-vs-third.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二阶与三阶对比
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/torque-thermal.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力矩约束与热能目标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/polyline-fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    密集折线容差拟合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学定义
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数学定义
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/notation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    符号与约定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路径参数化问题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    约束
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/objectives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目标函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/discretization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离散化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/solver-guarantees.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    求解器的问题形式与保证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/time-reconstruction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输出与时间重建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API 参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各语言 API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/oss-vs-pro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开源版与 PRO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/citing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    引用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调优与排障
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#exceed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        离散点上的检查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="离散点上的检查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exceed-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检查的内容
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceed-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        返回值与容差
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间域核验
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-vs-continuous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        离散约束与连续约束
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">结果核验</h1>
+<p>求解器给出结果后，建议做两步检查。先用 <code>exceed_topp2</code> 或 <code>exceed_topp3</code> 检查离散点上的约束，确认求解器给出的是可行解；再把轨迹按控制周期采样，在时间域检查下发给控制器的序列，这一步还能发现离散点之间的超出。本页的代码沿用<a href="../get-started/quickstart.html">快速上手</a>二阶部分的变量。</p>
+<h2 id="exceed">离散点上的检查</h2>
+<p><code>exceed_topp2</code>、<code>exceed_topp3</code> 按求解器所用的离散方式，在每个离散点上检查 <code>Robot</code> 中存储的约束，返回各阶约束的最大超出量。二阶结果（TOPP2-RA、COPP2-SOCP）只有 <span class="arithmatex">\(a\)</span>，用 <code>exceed_topp2</code> 检查；三阶结果（TOPP3-SOCP、TOPP3-LP、COPP3-SOCP）包括 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 和静止区间数，用 <code>exceed_topp3</code> 检查。调用方法见快速上手的<a href="../get-started/quickstart.html#topp2-step-7">二阶</a>和<a href="../get-started/quickstart.html#topp3-step-6">三阶</a>部分。</p>
+<h3 id="exceed-what">检查的内容</h3>
+<table>
+<thead>
+<tr>
+<th>返回值</th>
+<th>检查的约束</th>
+<th><span class="arithmatex">\(b\)</span>、<span class="arithmatex">\(c\)</span> 的取法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一阶</td>
+<td><span class="arithmatex">\(0\le a_k\le a_{\max,k}\)</span>。速度约束已经化为 <span class="arithmatex">\(a\)</span> 的上界，见<a href="constraints.html#kinds">约束的分类</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>二阶</td>
+<td>每一行 <span class="arithmatex">\(f_a a+f_b b\le f_{\max}\)</span>，包括加速度、力矩约束和底层接口加入的二阶约束</td>
+<td><code>exceed_topp2</code> 由相邻两点的 <span class="arithmatex">\(a\)</span> 算出各区间的 <span class="arithmatex">\(b_k=(a_{k+1}-a_k)/(2\Delta s_k)\)</span>，在区间两端各检查一次；<code>exceed_topp3</code> 用结果中各离散点的 <span class="arithmatex">\(b_k\)</span></td>
+</tr>
+<tr>
+<td>三阶</td>
+<td>原始的非线性约束 <span class="arithmatex">\(\sqrt a\,(g_a a+g_b b+g_c c+g_d)\le g_{\max}\)</span>，而不是线性化后的约束；只有 <code>exceed_topp3</code> 检查</td>
+<td>由相邻两点的 <span class="arithmatex">\(b\)</span> 算出各区间的 <span class="arithmatex">\(c_k=(b_{k+1}-b_k)/\Delta s_k\)</span>，在区间两端各检查一次；两端的静止区间按另一种规则运动，不检查</td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(b\)</span>、<span class="arithmatex">\(c\)</span> 的取法与求解器的离散方式相同，见<a href="../formulation/discretization.html">离散化</a>。使用时注意：</p>
+<ul>
+<li><strong>二阶结果用 <code>exceed_topp2</code>，三阶结果用 <code>exceed_topp3</code>。</strong> 两者取 <span class="arithmatex">\(b\)</span> 的方式不同。把快速上手三阶结果的 <span class="arithmatex">\(a\)</span> 交给 <code>exceed_topp2</code>，它按二阶的方式重新算出 <span class="arithmatex">\(b\)</span>，报告二阶约束超出 0.0118；而 <code>exceed_topp3</code> 用结果中的 <span class="arithmatex">\(b\)</span>，三项都是 0。</li>
+<li><strong>检查的是调用时 <code>Robot</code> 中的约束</strong>，包括底层接口加入的约束。用 <code>amax_substitute</code> 替换过 <span class="arithmatex">\(a\)</span> 的上界后（见<a href="third-order.html#amax-substitute">三阶工作流</a>），一阶约束按替换后的上界检查，原来由速度约束给出的上界不再参与检查。</li>
+<li><strong>只检查一部分离散点时</strong>，传入结果第一个点的全局编号 <code>idx_s_start</code>，见<a href="grid.html#station-buffer">离散点缓冲区</a>。</li>
+<li><strong>核验最终使用的结果。</strong> 对 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 做过修改，要在修改之后检查。分段规划时，逐段检查发现不了段与段之间的跳变（见<a href="boundary.html#junction">分段规划时的衔接</a>），要在时间域检查拼接后的整条轨迹。</li>
+</ul>
+<h3 id="exceed-tolerance">返回值与容差</h3>
+<ul>
+<li><strong>不大于 0 表示满足，正数是超出量。</strong> 每一项是该阶所有约束行中最大的超出量，单位与那一行约束相同；一阶约束的单位是 <span class="arithmatex">\(a\)</span> 的单位，不是速度的单位。同一阶中可能有单位不同的行，例如加速度和力矩都是二阶约束，所以这个数只说明有没有超出，不能直接换算成百分比。要知道是哪个轴、在哪里超出，在<a href="#time-domain">时间域</a>逐轴检查。</li>
+<li><strong>很小的正数来自数值误差。</strong> TOPP2-RA 和基于 Clarabel 的求解器都在一定的数值容差内满足约束，默认的容差都在 <span class="arithmatex">\(10^{-8}\)</span> 量级。快速上手的例子中（约束上限为 1～10），TOPP2-RA 的二阶超出量为 <span class="arithmatex">\(2\times10^{-8}\)</span>，COPP2-SOCP 在 <span class="arithmatex">\(10^{-9}\)</span> 量级，三阶求解器为 0。判断时要留一点余量，余量与约束的量级相称，例如快速上手的例子可以取 <span class="arithmatex">\(10^{-6}\)</span>。</li>
+<li><strong><code>AlmostSolved</code> 的结果精度略低。</strong> Clarabel 以 <code>AlmostSolved</code> 结束时，只满足放宽的精度要求（可行性容差默认从 <span class="arithmatex">\(10^{-8}\)</span> 放宽到 <span class="arithmatex">\(10^{-4}\)</span>），超出量可能更大。是否接受这样的结果由 <code>allow_almost_solved</code> 选项决定，见<a href="choose-solver.html#tradeoffs">开源算法之间的取舍</a>；结束状态可以在 Summary 日志中看到，见<a href="diagnostics.html#levels">日志级别</a>。</li>
+<li><strong>NaN 表示无法检查</strong>：<span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 的长度不同或少于 2 个点，离散点不在 <code>Robot</code> 中，或者结果中有 NaN、无穷大。NaN 与任何数比较都不成立，所以判断条件要写成“不满足 <span class="arithmatex">\(e\le\)</span> 容差就报错”，而不是“<span class="arithmatex">\(e&gt;\)</span> 容差才报错”。</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="rust" name="__tabbed_1" type="radio" /><input id="python" name="__tabbed_1" type="radio" /><input id="matlab" name="__tabbed_1" type="radio" /><input id="c" name="__tabbed_1" type="radio" /><input id="c_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="rust">Rust</label><label for="python">Python</label><label for="matlab">Matlab</label><label for="c">C++</label><label for="c_1">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">;</span><span class="w"> </span><span class="c1">// in the units of the constraints</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">robot</span><span class="p">.</span><span class="n">constraints</span><span class="p">.</span><span class="n">exceed_topp2</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a_ra</span><span class="p">);</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="n">e1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e2</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="c1">// NaN also fails here</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="fm">eprintln!</span><span class="p">(</span><span class="s">"constraint check failed: exceed = ({e1}, {e2})"</span><span class="p">);</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-6</span>  <span class="c1"># in the units of the constraints</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">constraints</span><span class="o">.</span><span class="n">exceed_topp2</span><span class="p">(</span><span class="n">a_ra</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">e1</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="ow">and</span> <span class="n">e2</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">):</span>  <span class="c1"># NaN also fails here</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"constraint check failed: exceed = (</span><span class="si">{</span><span class="n">e1</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e2</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><span class="arithmatex">\(a\)</span> 中有 NaN 或无穷大时，<code>exceed_topp2</code> 直接报错，不返回 NaN。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tol</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">;</span><span class="w">  </span><span class="c">% in the units of the constraints</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">[</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">robot</span><span class="p">.</span><span class="n">exceed_topp2</span><span class="p">(</span><span class="n">a_ra</span><span class="p">);</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">if</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="n">e1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e2</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="p">)</span><span class="w">  </span><span class="c">% NaN also fails here</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nb">error</span><span class="p">(</span><span class="s">"constraint check failed: exceed = (%g, %g)"</span><span class="p">,</span><span class="w"> </span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">);</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">end</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">;</span><span class="w">  </span><span class="c1">// in the units of the constraints</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">robot</span><span class="p">.</span><span class="n">constraints</span><span class="p">().</span><span class="n">exceed_topp2</span><span class="p">(</span><span class="n">a_ra</span><span class="p">);</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">e1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e2</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="p">))</span><span class="w">  </span><span class="c1">// NaN also fails here</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"constraint check failed: exceed = (%g, %g)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">);</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>e1</code>、<code>e2</code> 是快速上手第 7 步中声明的变量。无法检查时，函数仍返回 <code>COPP_STATUS_OK</code>，只是写入 NaN。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">;</span><span class="w"> </span><span class="cm">/* in the units of the constraints */</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_robot_exceed_topp2</span><span class="p">(</span><span class="n">robot</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">a_ra</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">a_ra</span><span class="p">.</span><span class="n">len</span><span class="p">},</span><span class="w"> </span><span class="o">&amp;</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">e2</span><span class="p">));</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">e1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e2</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">tol</span><span class="p">))</span><span class="w"> </span><span class="cm">/* NaN also fails here */</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"constraint check failed: exceed = (%g, %g)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">);</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="time-domain">时间域核验</h2>
+<p><code>exceed_topp2</code>、<code>exceed_topp3</code> 只检查离散点。控制器执行的是按控制周期采样的序列，而离散点之间的约束可能略有超出（见<a href="#discrete-vs-continuous">下一节</a>），所以还要逐轴检查这个序列：</p>
+<ol>
+<li>在均匀时间网格 <span class="arithmatex">\(t_i=iT\)</span> 上采样，算出各轴的位置 <span class="arithmatex">\(q_i=q(s(t_i))\)</span>，方法与快速上手的<a href="../get-started/quickstart.html#topp2-step-6">第 6 步</a>相同。这里不补上终点，使所有采样点等间隔。</li>
+<li>
+<p>用差分得到速度和加速度：</p>
+<div class="arithmatex">\[
+\dot q_i\approx\frac{q_{i+1}-q_i}{T},\qquad
+\ddot q_i\approx\frac{q_{i+1}-2q_i+q_{i-1}}{T^2}.
+\]</div>
+<p>三阶轨迹还要用 <span class="arithmatex">\(\dddot q_i\approx(q_{i+2}-3q_{i+1}+3q_i-q_{i-1})/T^3\)</span> 检查加加速度。</p>
+</li>
+<li>
+<p>与各轴的上下限比较。快速上手的约束上下限对称，下面的代码直接比较绝对值；上下限不对称时，正负两个方向要分别比较。</p>
+</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:5"><input checked="checked" id="rust_1" name="__tabbed_2" type="radio" /><input id="python_1" name="__tabbed_2" type="radio" /><input id="matlab_1" name="__tabbed_2" type="radio" /><input id="c_2" name="__tabbed_2" type="radio" /><input id="c_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="rust_1">Rust</label><label for="python_1">Python</label><label for="matlab_1">Matlab</label><label for="c_2">C++</label><label for="c_3">C</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// equally spaced samples: no extra sample at t_f</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kd">let</span><span class="w"> </span><span class="n">s_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_to_s_topp2</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t_s</span><span class="p">,</span><span class="w"> </span><span class="n">InterpolationMode</span><span class="p">::</span><span class="n">UniformTimeGrid</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">let</span><span class="w"> </span><span class="n">q_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="n">evaluate_q</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s_u</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="n">q</span><span class="p">;</span><span class="w"> </span><span class="c1">// shape (DIM, s_u.len())</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">for</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">q_u</span><span class="p">.</span><span class="n">nrows</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">|</span><span class="w"> </span><span class="n">q_u</span><span class="p">[(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)];</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">vel_ratio</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">acc_ratio</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">q_u</span><span class="p">.</span><span class="n">ncols</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="n">vel_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vel_ratio</span><span class="p">.</span><span class="n">max</span><span class="p">(((</span><span class="n">q</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">q</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vel_max</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">q_u</span><span class="p">.</span><span class="n">ncols</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">q</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">);</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="n">acc_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">acc_ratio</span><span class="p">.</span><span class="n">max</span><span class="p">(</span><span class="n">acc</span><span class="p">.</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">acc_max</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"axis {}: velocity / limit = {vel_ratio:.6}, acceleration / limit = {acc_ratio:.6}"</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># equally spaced samples: no extra sample at t_f</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">s_u</span> <span class="o">=</span> <span class="n">copp</span><span class="o">.</span><span class="n">interpolation</span><span class="o">.</span><span class="n">t_to_s_topp2_uniform</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">a_ra</span><span class="p">,</span> <span class="n">t_s</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">t0</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">include_final</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">q_u</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">evaluate_q</span><span class="p">(</span><span class="n">s_u</span><span class="p">)</span><span class="o">.</span><span class="n">q</span>              <span class="c1"># shape (len(s_u), dim)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">vel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">q_u</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">dt</span>           <span class="c1"># (q[i+1] - q[i]) / T</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">acc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">q_u</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">dt</span><span class="o">**</span><span class="mi">2</span>   <span class="c1"># (q[i+1] - 2 q[i] + q[i-1]) / T^2</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"velocity / limit:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vel</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">vel_max</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"acceleration / limit:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">acc</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">acc_max</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c">% equally spaced samples: no extra sample at t_f</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">s_u</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">copp</span><span class="p">.</span><span class="n">interpolation</span><span class="p">.</span><span class="n">t_to_s_topp2</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="n">t_s</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">=</span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">include_final</span><span class="p">=</span><span class="nb">false</span><span class="p">);</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">q_u</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">path</span><span class="p">.</span><span class="n">evaluate_q</span><span class="p">(</span><span class="n">s_u</span><span class="p">);</span><span class="w">                </span><span class="c">% dim x numel(s_u)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">vel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">diff</span><span class="p">(</span><span class="n">q_u</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">;</span><span class="w">                </span><span class="c">% (q(i+1) - q(i)) / T</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">acc</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">diff</span><span class="p">(</span><span class="n">q_u</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="o">^</span><span class="mi">2</span><span class="p">;</span><span class="w">              </span><span class="c">% (q(i+1) - 2 q(i) + q(i-1)) / T^2</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">disp</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vel</span><span class="p">),</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">./</span><span class="w"> </span><span class="n">vel_max</span><span class="p">);</span><span class="w">     </span><span class="c">% velocity / limit, one row per axis</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">disp</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">acc</span><span class="p">),</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">./</span><span class="w"> </span><span class="n">acc_max</span><span class="p">);</span><span class="w">     </span><span class="c">% acceleration / limit</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>std::max</code>、<code>std::abs</code> 需要 <code>#include &lt;algorithm&gt;</code> 和 <code>#include &lt;cmath&gt;</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">// equally spaced samples: no extra sample at t_f</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">s_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">interpolation</span><span class="o">::</span><span class="n">t_to_s_topp2_uniform</span><span class="p">(</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">a_ra</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">.</span><span class="n">t_s</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="n">copp</span><span class="o">::</span><span class="n">interpolation</span><span class="o">::</span><span class="n">TimeGridOptions</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">});</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">auto</span><span class="w"> </span><span class="n">q_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="n">evaluate_q</span><span class="p">(</span><span class="n">s_u</span><span class="p">).</span><span class="n">q</span><span class="p">;</span><span class="w"> </span><span class="c1">// dim x s_u.size()</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">rows</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">{</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">vel_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">acc_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">cols</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">        </span><span class="n">vel_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">vel_ratio</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">q_u</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">q_u</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vel_max</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">cols</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q_u</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">q_u</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q_u</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">);</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">        </span><span class="n">acc_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">acc_ratio</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">acc_max</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"axis %zu: velocity / limit = %.6f, acceleration / limit = %.6f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">vel_ratio</span><span class="p">,</span><span class="w"> </span><span class="n">acc_ratio</span><span class="p">);</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>fmax</code>、<code>fabs</code> 需要 <code>#include &lt;math.h&gt;</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cm">/* equally spaced samples: no extra sample at t_f */</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">struct</span><span class="w"> </span><span class="nc">CoppVecF64</span><span class="w"> </span><span class="n">s_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">CoppMatrixF64</span><span class="w"> </span><span class="n">q_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="n">dq_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="n">ddq_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_t_to_s_uniform_2nd</span><span class="p">((</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">NUM_S</span><span class="p">},</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">                              </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">a_ra</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">a_ra</span><span class="p">.</span><span class="n">len</span><span class="p">},</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">                              </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">t_s</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">t_s</span><span class="p">.</span><span class="n">len</span><span class="p">},</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">                              </span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">                              </span><span class="n">dt</span><span class="p">,</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">                              </span><span class="nb">false</span><span class="p">,</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">                              </span><span class="o">&amp;</span><span class="n">s_u</span><span class="p">));</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">CHECK</span><span class="p">(</span><span class="n">copp_path_evaluate_up_to_2nd</span><span class="p">(</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">CoppSliceF64</span><span class="p">){</span><span class="n">s_u</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">s_u</span><span class="p">.</span><span class="n">len</span><span class="p">},</span><span class="w"> </span><span class="o">&amp;</span><span class="n">q_u</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dq_u</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ddq_u</span><span class="p">));</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="p">{</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">;</span><span class="w"> </span><span class="cm">/* axis j of sample i is q[i * q_u.rows] */</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">rows</span><span class="p">;</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">vel_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">acc_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">cols</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">        </span><span class="n">vel_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmax</span><span class="p">(</span><span class="n">vel_ratio</span><span class="p">,</span><span class="w"> </span><span class="n">fabs</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">q</span><span class="p">[(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vel_max</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">q_u</span><span class="p">.</span><span class="n">cols</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">[(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q</span><span class="p">[(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">);</span>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="w">        </span><span class="n">acc_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmax</span><span class="p">(</span><span class="n">acc_ratio</span><span class="p">,</span><span class="w"> </span><span class="n">fabs</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">acc_max</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"axis %zu: velocity / limit = %.6f, acceleration / limit = %.6f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">vel_ratio</span><span class="p">,</span><span class="w"> </span><span class="n">acc_ratio</span><span class="p">);</span>
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="p">}</span>
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="n">copp_matrix_f64_free</span><span class="p">(</span><span class="n">ddq_u</span><span class="p">);</span>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a><span class="n">copp_matrix_f64_free</span><span class="p">(</span><span class="n">dq_u</span><span class="p">);</span>
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="n">copp_matrix_f64_free</span><span class="p">(</span><span class="n">q_u</span><span class="p">);</span>
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="n">copp_vec_f64_free</span><span class="p">(</span><span class="n">s_u</span><span class="p">);</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>快速上手的例子中，两轴的速度最大分别为上限的 92.9%、91.2%；加速度最大为上限的 1.000009 倍和 1.000019 倍，即超出 0.002%，发生在路径中段的离散点之间。三阶结果按同样的方法检查（采样方法见快速上手三阶部分的<a href="../get-started/quickstart.html#topp3-step-5">第 5 步</a>），速度最大为上限的 76.2%，加速度为 1.00015 倍，加加速度为 0.9998 倍。</p>
+<ul>
+<li><strong>差分得到的是一个周期内的平均值</strong>，相当于控制器只接收位置指令时实际执行的速度、加速度。持续时间比一个周期短得多的超出会被平均掉：上例在路径两端附近的离散点之间，加速度超出约 2%，但只持续约 0.7 ms（见<a href="grid.html#between-stations">离散点之间的约束</a>），按 1 ms 差分看不到。</li>
+<li><strong>下发速度、加速度前馈时，要检查前馈值本身。</strong> 前馈值是采样时刻的瞬时值，由路径导数算出（见<a href="output-sampling.html">输出到控制周期</a>），不经过平均。上例中，采样时刻的加速度最大超出 0.17%，出现在路径末端附近。</li>
+<li><strong>力矩约束也可以这样检查</strong>：在各采样时刻由位置、速度、加速度算出力矩，再与上下限比较。</li>
+</ul>
+<h2 id="discrete-vs-continuous">离散约束与连续约束</h2>
+<p>求解器只在离散点上施加约束。区间内部的 <span class="arithmatex">\(a\)</span>、<span class="arithmatex">\(b\)</span> 按<a href="../formulation/discretization.html">离散化</a>中的规则变化，而路径导数 <span class="arithmatex">\(\boldsymbol q'\)</span>、<span class="arithmatex">\(\boldsymbol q''\)</span>、<span class="arithmatex">\(\boldsymbol q'''\)</span> 仍在变化，所以离散点之间的约束可能略有超出。超出量大约与区间长度的平方成正比，见<a href="../formulation/discretization.html#between-grid">离散点之间的约束</a>。超出较多的地方通常是：</p>
+<ul>
+<li><strong>急弯。</strong> 曲率大的地方路径导数变化快，离散点太稀时超出可达几十个百分点，见<a href="grid.html#between-stations">离散网格</a>中的圆角例子。</li>
+<li><strong>路径两端。</strong> 插值样条在两端的导数为 0 时，两端附近的超出不随加密而减小，但持续时间随加密缩短。</li>
+<li><strong>约束在区间内部变化。</strong> 例如限速区的起止点不在离散点上。约束的分段点要取为离散点，见<a href="../formulation/discretization.html#grid">网格</a>。</li>
+</ul>
+<p>时间域检查发现超出时，可以加密离散点，或者把约束收紧一点。下表是快速上手的二阶问题（TOPP2-RA）按 1 ms 差分检查的结果：</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th style="text-align: right;">离散点数</th>
+<th style="text-align: right;"><span class="arithmatex">\(t_\text{f}\)</span> (s)</th>
+<th style="text-align: right;">加速度最大 / 上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>均匀网格</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">2.4032</td>
+<td style="text-align: right;">1.0162</td>
+</tr>
+<tr>
+<td>均匀网格，两端各 5% 的范围内加密到 <span class="arithmatex">\(\Delta s=0.001\)</span></td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">2.3522</td>
+<td style="text-align: right;">1.0023</td>
+</tr>
+<tr>
+<td>均匀网格</td>
+<td style="text-align: right;">1001</td>
+<td style="text-align: right;">2.3369</td>
+<td style="text-align: right;">1.00002</td>
+</tr>
+<tr>
+<td>均匀网格，上下限乘以 0.98</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">2.4276</td>
+<td style="text-align: right;">0.9959</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>加密离散点。</strong> 101 个点时，超出最大的地方在路径末端附近（<span class="arithmatex">\(s\approx0.965\)</span>，轴 1）。只在两端加密，轴 1 的超出就从 1.6% 降到 0.08%，剩下的 0.23% 是轴 2 在路径中段的超出；均匀加密到 1001 个点，超出降到 0.002%。局部加密的方法见<a href="grid.html#nonuniform">均匀网格与非均匀网格</a>。</li>
+<li><strong>收紧约束。</strong> 把上下限乘以一个略小于 1 的系数，系数要比超出量多留一些余量：101 个点时乘以 0.98，加速度最大为原上限的 0.996 倍；乘以 0.985 仍超出 0.1%。代价是终端时间变长，这里长了 1.0%。</li>
+<li><strong>能加密时优先加密。</strong> 上例中，1001 个点不收紧的终端时间（2.3369 s）比 101 个点收紧后（2.4276 s）短 3.7%。三阶求解器的耗时随离散点数增长得快，离散点数往往受计算时间限制，这时收紧约束更实用。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="output-sampling.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 输出到控制周期">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                输出到控制周期
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="diagnostics.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 诊断与日志">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                诊断与日志
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/mathjax/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/copp-tabs.js"></script>
+      
+        <script src="../../javascripts/code-copy.js"></script>
+      
+        <script src="../../javascripts/toc-cleanup.js"></script>
+      
+    
+  </body>
+</html>

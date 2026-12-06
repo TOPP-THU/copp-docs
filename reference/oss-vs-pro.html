@@ -1,0 +1,2390 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.copp.pro/reference/oss-vs-pro.html">
+      
+      
+        <link rel="prev" href="api.html">
+      
+      
+        <link rel="next" href="citing.html">
+      
+      
+        
+          <link rel="alternate" href="oss-vs-pro.html" hreflang="en">
+        
+          <link rel="alternate" href="../zh/reference/oss-vs-pro.html" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Open Source vs. PRO - COPP Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#open-source-vs-pro" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="COPP Documentation" class="md-header__button md-logo" aria-label="COPP Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            COPP Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Open Source vs. PRO
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="oss-vs-pro.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../zh/reference/oss-vs-pro.html" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+    
+      <div class="md-header__source">
+        
+  
+  
+
+<a href="https://copp.pro/" title="COPP website" aria-label="COPP website" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../get-started/install.html" class="md-tabs__link">
+          
+  
+  
+  Get Started
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/install.html" class="copp-tabs-menu__link">
+          Installation
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../get-started/quickstart.html" class="copp-tabs-menu__link">
+          Quickstart
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guide/path.html" class="md-tabs__link">
+          
+  
+  
+  User Guide
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/path.html" class="copp-tabs-menu__link">
+          Build a Path
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/grid.html" class="copp-tabs-menu__link">
+          Discrete Grid
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/constraints.html" class="copp-tabs-menu__link">
+          Set Constraints
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/boundary.html" class="copp-tabs-menu__link">
+          Boundary Conditions
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/choose-solver.html" class="copp-tabs-menu__link">
+          Choose a Solver
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/convex-objective.html" class="copp-tabs-menu__link">
+          General Convex Objectives
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/third-order.html" class="copp-tabs-menu__link">
+          Third-Order Workflow
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/output-sampling.html" class="copp-tabs-menu__link">
+          Output at the Control Period
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/verify.html" class="copp-tabs-menu__link">
+          Verify Results
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../guide/diagnostics.html" class="copp-tabs-menu__link">
+          Diagnostics and Logging
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/planar-contour.html" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/planar-contour.html" class="copp-tabs-menu__link">
+          Planar Contour: Feedrate and Speed-Limit Zones
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/six-axis.html" class="copp-tabs-menu__link">
+          Six-Axis Joint Path
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/second-vs-third.html" class="copp-tabs-menu__link">
+          Second Order vs. Third Order
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/torque-thermal.html" class="copp-tabs-menu__link">
+          Torque Constraints and the Thermal Objective
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../examples/polyline-fitting.html" class="copp-tabs-menu__link">
+          Tolerance Fitting of a Dense Polyline
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../formulation/notation.html" class="md-tabs__link">
+          
+  
+  
+  Mathematical Formulation
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/notation.html" class="copp-tabs-menu__link">
+          Notation and Conventions
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/problem.html" class="copp-tabs-menu__link">
+          Path Parameterization Problem
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/constraints.html" class="copp-tabs-menu__link">
+          Constraints
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/objectives.html" class="copp-tabs-menu__link">
+          Objectives
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/discretization.html" class="copp-tabs-menu__link">
+          Discretization
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/solver-guarantees.html" class="copp-tabs-menu__link">
+          Solver Formulations and Guarantees
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="../formulation/time-reconstruction.html" class="copp-tabs-menu__link">
+          Output and Time Reconstruction
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="api.html" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+        <ul class="copp-tabs-menu">
+          
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="api.html" class="copp-tabs-menu__link">
+          API Documentation
+        </a>
+      </li>
+    
+  
+    
+      
+      
+        
+      
+      <li class="copp-tabs-menu__item copp-tabs-menu__item--active">
+        <a href="oss-vs-pro.html" class="copp-tabs-menu__link">
+          Open Source vs. PRO
+        </a>
+      </li>
+    
+  
+    
+      
+      
+      <li class="copp-tabs-menu__item">
+        <a href="citing.html" class="copp-tabs-menu__link">
+          Citing
+        </a>
+      </li>
+    
+  
+
+        </ul>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="COPP Documentation" class="md-nav__button md-logo" aria-label="COPP Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    COPP Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      
+  
+  
+
+<a href="https://copp.pro/" title="COPP website" aria-label="COPP website" class="copp-site-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+    <path d="M10 46 C22 46 24 18 38 18 C48 18 50 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="10" cy="46" r="5" fill="currentColor"/>
+    <circle cx="38" cy="18" r="5.6" fill="currentColor"/>
+    <circle cx="54" cy="30" r="5" fill="currentColor"/>
+  </svg>
+</a>
+<a href="https://github.com/TOPP-THU/copp" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TOPP-THU/copp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/path.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build a Path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/grid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set Constraints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/boundary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/choose-solver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choose a Solver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/convex-objective.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Convex Objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/third-order.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third-Order Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/output-sampling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output at the Control Period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/verify.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verify Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/diagnostics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics and Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/planar-contour.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planar Contour: Feedrate and Speed-Limit Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/six-axis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Six-Axis Joint Path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/second-vs-third.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Second Order vs. Third Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/torque-thermal.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torque Constraints and the Thermal Objective
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/polyline-fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tolerance Fitting of a Dense Polyline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Formulation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematical Formulation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/notation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notation and Conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path Parameterization Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/constraints.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/objectives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/discretization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discretization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/solver-guarantees.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solver Formulations and Guarantees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulation/time-reconstruction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output and Time Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open Source vs. PRO
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="oss-vs-pro.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open Source vs. PRO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#benchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Benchmark">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-optimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time-optimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convex-objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convex objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contact
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="citing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#benchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Benchmark">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-optimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time-optimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convex-objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convex objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contact
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="open-source-vs-pro">Open Source vs. PRO</h1>
+<p>The open-source edition of COPP (MIT license) provides five algorithms: TOPP2-RA, COPP2-SOCP, TOPP3-SOCP, TOPP3-LP and COPP3-SOCP. This documentation covers only the open-source edition. The PRO edition adds three high-speed algorithms: COPP2-RDDP, TOPP3-RA and COPP3-RDDP.</p>
+<p>The <a href="#benchmark">benchmark</a> below (random 7-axis spline paths, 1000 intervals per path) gives a sense of scale:</p>
+<ul>
+<li>Third-order time-optimal: the open-source TOPP3-SOCP takes about 290 ms on average; the PRO TOPP3-RA takes about 11 ms with 1 iteration and about 20 ms with 2 iterations.</li>
+<li>Third-order convex objective: the open-source COPP3-SOCP takes about 301 ms on average; the PRO COPP3-RDDP about 66 ms.</li>
+<li>Second-order convex objective: the open-source COPP2-SOCP takes about 270 ms on average; the PRO COPP2-RDDP about 13 ms.</li>
+</ul>
+<p>If the computation time of third-order problems is your bottleneck, <a href="#contact">contact us</a> about the PRO edition.</p>
+<h2 id="algorithm-selection">Algorithm selection</h2>
+<p>The choice of algorithm in <code>copp</code> depends mainly on three factors: whether the problem is second or third order, whether the objective is time-optimal or a general convex objective, and whether you need the higher performance of the PRO edition.</p>
+<table>
+<thead>
+<tr>
+<th>Problem class</th>
+<th>Algorithm</th>
+<th>Edition</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOPP2</td>
+<td>TOPP2-RA</td>
+<td>Open source</td>
+<td>High-speed method based on reachability analysis. In common benchmarks, its error relative to global-optimization baselines is typically below <span class="arithmatex">\(10^{-4}\)</span>, which makes it the default choice for second-order time-optimal problems.</td>
+</tr>
+<tr>
+<td>COPP2</td>
+<td>COPP2-SOCP</td>
+<td>Open source</td>
+<td>Formulated as an SOCP and solved with <code>clarabel</code>. Globally optimal under the convex formulation, but usually much more expensive to compute than RA-style methods.</td>
+</tr>
+<tr>
+<td>COPP2</td>
+<td>COPP2-RDDP</td>
+<td>PRO</td>
+<td>Original high-speed method; keeps globally optimal solution quality and is substantially faster than COPP2-SOCP.</td>
+</tr>
+<tr>
+<td>TOPP3</td>
+<td>TOPP3-SOCP</td>
+<td>Open source</td>
+<td>Conic formulation based on <code>clarabel</code>; usually returns high-quality KKT solutions, but can be computationally expensive on specific datasets.</td>
+</tr>
+<tr>
+<td>TOPP3</td>
+<td>TOPP3-LP</td>
+<td>Open source</td>
+<td>Linear-objective approximation of TOPP3-SOCP; usually faster, but can be suboptimal under tight jerk constraints, so it is recommended mainly when the jerk bounds are loose.</td>
+</tr>
+<tr>
+<td>TOPP3</td>
+<td>TOPP3-RA</td>
+<td>PRO</td>
+<td>High-speed third-order method based on reachability analysis; can be suboptimal under tight jerk constraints, so it is recommended mainly when the jerk bounds are loose.</td>
+</tr>
+<tr>
+<td>COPP3</td>
+<td>COPP3-SOCP</td>
+<td>Open source</td>
+<td>Conic formulation based on <code>clarabel</code>; usually strong practical optimality, at a high computational cost.</td>
+</tr>
+<tr>
+<td>COPP3</td>
+<td>COPP3-RDDP</td>
+<td>PRO</td>
+<td>High-speed original method that returns KKT solutions close to TOPP3-SOCP in quality while running substantially faster than TOPP3-SOCP, TOPP3-LP and COPP3-SOCP. COPP3-RDDP can also serve as a high-quality TOPP3 solver; on long paths, it can have better practical optimality and numerical stability than COPP3-SOCP.</td>
+</tr>
+</tbody>
+</table>
+<p>More specifically, choose as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Recommended algorithm</th>
+<th>Edition</th>
+<th>Main reason</th>
+<th>Caveat</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second-order time-optimal, very low computation time required</td>
+<td>TOPP2-RA</td>
+<td>Open source</td>
+<td>Excellent trade-off between speed and performance; near-global-optimal in typical benchmarks.</td>
+<td>The objective is fixed to minimum time.</td>
+<td></td>
+</tr>
+<tr>
+<td>Second-order convex objective, emphasis on global solution quality</td>
+<td>COPP2-SOCP</td>
+<td>Open source</td>
+<td>Convex conic formulation; globally optimal under the model assumptions.</td>
+<td>Computation time higher than RA/RDDP-style methods.</td>
+<td>For a large speedup, use COPP2-RDDP.</td>
+</tr>
+<tr>
+<td>Second-order convex objective, maximum computational efficiency</td>
+<td>COPP2-RDDP</td>
+<td>PRO</td>
+<td>Keeps globally optimal solution quality while computing much faster.</td>
+<td>Requires a PRO license.</td>
+<td>COPP2-SOCP.</td>
+</tr>
+<tr>
+<td>Third order, best optimality quality in the open-source edition</td>
+<td>TOPP3-SOCP / COPP3-SOCP</td>
+<td>Open source</td>
+<td>Strong KKT solution quality and broad applicability.</td>
+<td>Can be computationally expensive on specific datasets.</td>
+<td>For a large speedup, use COPP3-RDDP.</td>
+</tr>
+<tr>
+<td>Third-order time-optimal, faster open-source approximation</td>
+<td>TOPP3-LP</td>
+<td>Open source</td>
+<td>Use it when your own path dataset shows better speed/performance with it.</td>
+<td>Can be suboptimal under tight jerk constraints.</td>
+<td>TOPP3-SOCP or COPP3-RDDP.</td>
+</tr>
+<tr>
+<td>Third-order time-optimal, loose jerk bounds and very low computation time required</td>
+<td>TOPP3-RA</td>
+<td>PRO</td>
+<td>Very low computational cost.</td>
+<td>Can be suboptimal under tight jerk constraints.</td>
+<td>COPP3-RDDP or TOPP3-SOCP.</td>
+</tr>
+<tr>
+<td>Third order, high quality and high stability, especially for difficult long paths</td>
+<td>COPP3-RDDP</td>
+<td>PRO</td>
+<td>Strong practical optimality and high computation speed; usually more stable on long-horizon problems.</td>
+<td>Requires a PRO license.</td>
+<td>COPP3-SOCP.</td>
+</tr>
+</tbody>
+</table>
+<p>For the trade-offs among the open-source algorithms, see <a href="../guide/choose-solver.html">Choose a Solver</a>.</p>
+<h2 id="benchmark">Benchmark</h2>
+<p>The open-source rows of the tables below can be reproduced with <code>tests/test_random_spline.rs</code> in the repository. The PRO rows (COPP2-RDDP, TOPP3-RA, COPP3-RDDP) come from tests under the same conditions on the PRO edition, so they are not in the open-source test file. Test conditions:</p>
+<ul>
+<li><code>release, --include-ignored</code></li>
+<li>CPU: Intel(R) Core(TM) Ultra 9 285K.</li>
+<li>Dataset: 100 random 7-DOF spline paths, each discretized into 1000 intervals.</li>
+</ul>
+<p>All metrics are given as <code>mean ± std</code>. Computation time depends on the machine and its load, so the absolute numbers will differ from your own runs; what is meaningful is the relative comparison between methods.</p>
+<h3 id="time-optimal">Time-optimal</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Edition</th>
+<th style="text-align: right;">Computation time (ms)</th>
+<th style="text-align: right;">Terminal time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOPP2-RA</td>
+<td>Open source</td>
+<td style="text-align: right;">0.615425 ± 0.244409</td>
+<td style="text-align: right;">40.903420 ± 1.378671</td>
+</tr>
+<tr>
+<td>COPP2-SOCP</td>
+<td>Open source</td>
+<td style="text-align: right;">149.969964 ± 9.364334</td>
+<td style="text-align: right;">40.900039 ± 1.378613</td>
+</tr>
+<tr>
+<td>COPP2-RDDP</td>
+<td>PRO</td>
+<td style="text-align: right;">5.436142 ± 0.465495</td>
+<td style="text-align: right;">40.900135 ± 1.378613</td>
+</tr>
+<tr>
+<td>TOPP3-LP</td>
+<td>Open source</td>
+<td style="text-align: right;">327.074029 ± 28.893341</td>
+<td style="text-align: right;">41.422945 ± 1.381874</td>
+</tr>
+<tr>
+<td>TOPP3-SOCP</td>
+<td>Open source</td>
+<td style="text-align: right;">289.654071 ± 12.862133</td>
+<td style="text-align: right;">41.418608 ± 1.381202</td>
+</tr>
+<tr>
+<td>COPP3-SOCP</td>
+<td>Open source</td>
+<td style="text-align: right;">285.004302 ± 13.471264</td>
+<td style="text-align: right;">41.418608 ± 1.381202</td>
+</tr>
+<tr>
+<td>TOPP3-RA (Iteration 1)</td>
+<td>PRO</td>
+<td style="text-align: right;">10.571045 ± 0.857653</td>
+<td style="text-align: right;">41.499200 ± 1.385735</td>
+</tr>
+<tr>
+<td>TOPP3-RA (Iteration 2)</td>
+<td>PRO</td>
+<td style="text-align: right;">20.300932 ± 1.237908</td>
+<td style="text-align: right;">41.399867 ± 1.386791</td>
+</tr>
+</tbody>
+</table>
+<h3 id="convex-objective">Convex objective</h3>
+<p>In this test, the TOPP methods still optimize the terminal time.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Edition</th>
+<th style="text-align: right;">Computation time (ms)</th>
+<th style="text-align: right;">Objective value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOPP2-RA</td>
+<td>Open source</td>
+<td style="text-align: right;">0.534700 ± 0.069296</td>
+<td style="text-align: right;">217.444861 ± 12.462360</td>
+</tr>
+<tr>
+<td>COPP2-SOCP</td>
+<td>Open source</td>
+<td style="text-align: right;">270.059250 ± 52.073677</td>
+<td style="text-align: right;">96.517354 ± 3.641154</td>
+</tr>
+<tr>
+<td>COPP2-RDDP</td>
+<td>PRO</td>
+<td style="text-align: right;">12.667700 ± 0.429214</td>
+<td style="text-align: right;">96.525785 ± 3.639733</td>
+</tr>
+<tr>
+<td>TOPP3-LP</td>
+<td>Open source</td>
+<td style="text-align: right;">348.000000 ± 9.326314</td>
+<td style="text-align: right;">211.611085 ± 12.367224</td>
+</tr>
+<tr>
+<td>TOPP3-SOCP</td>
+<td>Open source</td>
+<td style="text-align: right;">301.227000 ± 12.938498</td>
+<td style="text-align: right;">211.974066 ± 12.323865</td>
+</tr>
+<tr>
+<td>COPP3-SOCP</td>
+<td>Open source</td>
+<td style="text-align: right;">301.227000 ± 12.938498</td>
+<td style="text-align: right;">96.634962 ± 3.613264</td>
+</tr>
+<tr>
+<td>COPP3-RDDP</td>
+<td>PRO</td>
+<td style="text-align: right;">65.823050 ± 0.087893</td>
+<td style="text-align: right;">98.708998 ± 3.354004</td>
+</tr>
+</tbody>
+</table>
+<p>If your measured computation times differ greatly from the tables above, first make sure that Rust is compiled in release mode and that the test conditions match those above.</p>
+<h2 id="contact">Contact</h2>
+<p>For a COPP PRO license, commercial collaboration, technical consulting or general questions, contact <a href="mailto:hello@copp.pro">hello@copp.pro</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="api.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: API Documentation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                API Documentation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="citing.html" class="md-footer__link md-footer__link--next" aria-label="Next: Citing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Citing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="../javascripts/mathjax/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../javascripts/copp-tabs.js"></script>
+      
+        <script src="../javascripts/code-copy.js"></script>
+      
+        <script src="../javascripts/toc-cleanup.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,11 +1,409 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-         <loc>https://docs.copp.pro/index.html</loc>
-         <lastmod>2026-09-16</lastmod>
+        <loc>https://docs.copp.pro/index.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/index.html"/>
     </url>
     <url>
-         <loc>https://docs.copp.pro/index-zh.html</loc>
-         <lastmod>2026-09-16</lastmod>
+        <loc>https://docs.copp.pro/examples/planar-contour.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/planar-contour.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/planar-contour.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/examples/polyline-fitting.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/polyline-fitting.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/polyline-fitting.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/examples/second-vs-third.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/second-vs-third.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/second-vs-third.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/examples/six-axis.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/six-axis.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/six-axis.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/examples/torque-thermal.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/torque-thermal.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/torque-thermal.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/constraints.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/constraints.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/constraints.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/discretization.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/discretization.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/discretization.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/notation.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/notation.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/notation.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/objectives.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/objectives.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/objectives.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/problem.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/problem.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/problem.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/solver-guarantees.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/solver-guarantees.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/solver-guarantees.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/formulation/time-reconstruction.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/time-reconstruction.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/time-reconstruction.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/get-started/install.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/get-started/install.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/get-started/install.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/get-started/quickstart.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/get-started/quickstart.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/get-started/quickstart.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/boundary.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/boundary.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/boundary.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/choose-solver.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/choose-solver.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/choose-solver.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/constraints.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/constraints.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/constraints.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/convex-objective.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/convex-objective.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/convex-objective.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/diagnostics.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/diagnostics.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/diagnostics.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/grid.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/grid.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/grid.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/output-sampling.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/output-sampling.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/output-sampling.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/path.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/path.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/path.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/third-order.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/third-order.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/third-order.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/guide/verify.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/verify.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/verify.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/reference/api.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/reference/api.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/reference/api.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/reference/citing.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/reference/citing.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/reference/citing.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/reference/oss-vs-pro.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/reference/oss-vs-pro.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/reference/oss-vs-pro.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/troubleshooting/index.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/troubleshooting/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/troubleshooting/index.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/index.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/index.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/examples/planar-contour.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/planar-contour.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/planar-contour.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/examples/polyline-fitting.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/polyline-fitting.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/polyline-fitting.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/examples/second-vs-third.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/second-vs-third.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/second-vs-third.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/examples/six-axis.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/six-axis.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/six-axis.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/examples/torque-thermal.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/examples/torque-thermal.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/examples/torque-thermal.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/constraints.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/constraints.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/constraints.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/discretization.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/discretization.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/discretization.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/notation.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/notation.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/notation.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/objectives.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/objectives.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/objectives.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/problem.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/problem.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/problem.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/solver-guarantees.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/solver-guarantees.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/solver-guarantees.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/formulation/time-reconstruction.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/formulation/time-reconstruction.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/formulation/time-reconstruction.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/get-started/install.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/get-started/install.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/get-started/install.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/get-started/quickstart.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/get-started/quickstart.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/get-started/quickstart.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/boundary.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/boundary.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/boundary.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/choose-solver.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/choose-solver.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/choose-solver.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/constraints.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/constraints.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/constraints.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/convex-objective.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/convex-objective.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/convex-objective.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/diagnostics.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/diagnostics.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/diagnostics.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/grid.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/grid.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/grid.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/output-sampling.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/output-sampling.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/output-sampling.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/path.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/path.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/path.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/third-order.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/third-order.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/third-order.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/guide/verify.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/guide/verify.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/guide/verify.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/reference/api.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/reference/api.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/reference/api.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/reference/citing.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/reference/citing.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/reference/citing.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/reference/oss-vs-pro.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/reference/oss-vs-pro.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/reference/oss-vs-pro.html"/>
+    </url>
+    <url>
+        <loc>https://docs.copp.pro/zh/troubleshooting/index.html</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://docs.copp.pro/zh/troubleshooting/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.copp.pro/troubleshooting/index.html"/>
     </url>
 </urlset>
